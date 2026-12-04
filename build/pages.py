@@ -16,7 +16,7 @@ def ph(text):
 
 PHONE = "07450 420 420"
 TEL = "tel:+447450420420"
-SMS = "sms:+447450420420?&body=Hi%2C%20I%20found%20you%20on%20your%20website.%20Can%20you%20help%20me%3F%20My%20name%20is%20"
+SMS = "sms:+447450420420?&body=Hi%2C%20I%20found%20your%20service%20online.%20I%27m%20just%20looking%20to%20see%20how%20it%20all%20works."
 
 # ---------------------------------------------------------------- home
 _home = open(os.path.join(os.path.dirname(__file__), "home_main.html")).read()
