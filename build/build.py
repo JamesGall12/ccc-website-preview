@@ -14,7 +14,7 @@ from pages import PAGES, NAV_HOME_MAIN  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE = "07450 420 420"
 TEL = "tel:+447450420420"
-SMS = "sms:+447450420420?&body=Hi%2C%20I%20found%20your%20service%20online.%20I%27m%20just%20looking%20to%20see%20how%20it%20all%20works."
+SMS = "sms:+447450420420?&body=Hey%2C%20I%20just%20found%20your%20service%20online.%20I%27m%20just%20looking%20to%20see%20how%20it%20all%20works%2C%20thanks%21"
 EMAIL = "info@cannabiscliniccardiff.co.uk"
 PORTAL = "https://portal.canna-clinic.co.uk/login"
 
