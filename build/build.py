@@ -78,7 +78,7 @@ ASIDE = """<aside class="aside">
     <h3>Check if we can help you</h3>
     <p>Leave your name and number. We call you for a free 10-minute chat. No pressure, nothing to pay.</p>
     <a class="btn btn-leaf" href="contact.html">Check if we can help</a>
-    <a class="ph" href="{tel}">Or call {phone}</a>
+    <a class="ph" href="{tel}">Or call {phone}</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span>
     <ul><li>See the doctor by video</li><li>No GP referral needed</li><li>You choose your pharmacy</li></ul>
   </div>
   <div class="trust-card">
@@ -108,7 +108,7 @@ FOOTER = """<footer>
       </div>
       <div><h4>About</h4><ul><li><a href="about-us.html">Our story and team</a></li><li><a href="drdavehowells.html">Dr Dave Howells</a></li><li><a href="samashton.html">Sam Ashton</a></li><li><a href="legal-safety.html">Is it legal and safe?</a></li><li><a href="growaccessproject.html">Grow Access Project</a></li></ul></div>
       <div><h4>Patients</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="eligibility.html">Who we can see</a></li><li><a href="conditions.html">What we help with</a></li><li><a href="prices.html">Fees</a></li><li><a href="faq.html">FAQs</a></li><li><a href="medical-cannabis.html">What is medical cannabis?</a></li><li><a href="{portal}">Patient login</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="{tel}">{phone}</a></li><li><a href="mailto:{email}">{email}</a></li><li>Video appointments only. There is no clinic to visit.</li><li><a href="referrals.html">For healthcare professionals</a></li><li><a href="contact.html">Check if we can help</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="{tel}">{phone}</a></li><li>Monday to Friday, 9am to 5pm</li><li><a href="mailto:{email}">{email}</a></li><li>Video appointments only. There is no clinic to visit.</li><li><a href="referrals.html">For healthcare professionals</a></li><li><a href="contact.html">Check if we can help</a></li></ul></div>
     </div>
     <div class="legal">
       <span>Cannabis Clinic Cardiff is a trading name of Canna Clinic Ltd, company number 13752555. Registered office: The Nave, Romilly Quarter, Porthkerry Road, Barry CF62 7BA. Registered with Healthcare Inspectorate Wales, HIW/00944.</span>

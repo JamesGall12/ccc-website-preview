@@ -398,7 +398,7 @@ PAGES = [
   <p style="margin-top:18px">Healthcare professional? See <a href="referrals.html" style="font-weight:800;color:var(--forest)">how to refer a patient</a>.</p>
   %s
 </div></section>
-""" % (TEL, PHONE, ph("Opening hours to add. Form to be connected to the clinic's enquiry form at launch"), CRISIS)},
+""" % (TEL, PHONE, "Lines are open Monday to Friday, 9am to 5pm. Leave your details any time and we call you back on the next working day. " + ph("Form to be connected to the clinic's enquiry form at launch"), CRISIS)},
 
     # ------------------------------------------------------------ referrals
     {"slug": "referrals",
