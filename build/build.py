@@ -39,7 +39,6 @@ HEAD = """<!doctype html>
 """
 
 NAV = """<div class="strip"><div class="wrap">
-  <span>Registered with Healthcare Inspectorate Wales</span>
   <span>See the doctor by video, anywhere in the UK</span>
   <span>Free 10-minute chat with our team</span>
 </div></div>

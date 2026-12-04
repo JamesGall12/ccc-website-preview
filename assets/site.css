@@ -408,3 +408,12 @@ header .brand .c{color:var(--leaf)}
 .rec span{color:var(--muted)}
 .rate a{display:inline-block;white-space:nowrap}
 @media (max-width:700px){.rate a{display:block;margin-top:4px}}
+
+/* ---------- v7: soft white-to-green fade under the header ---------- */
+header{border-bottom:0;box-shadow:none}
+.hero,.page-hero,main > section.chat:first-child{background:linear-gradient(180deg,#fff 0,#E6EFEA 14px,#7FA597 40px,var(--forest) 84px,var(--forest) 100%)}
+.hero{padding-top:88px}
+.page-hero{padding-top:76px}
+main > section.chat:first-child{padding-top:76px!important}
+@media (max-width:700px){.hero{padding-top:64px}.page-hero{padding-top:58px}main > section.chat:first-child{padding-top:58px!important}}
+@media (max-width:700px){.hero,.page-hero,main > section.chat:first-child{background:linear-gradient(180deg,#fff 0,#E6EFEA 10px,#7FA597 28px,var(--forest) 56px,var(--forest) 100%)}.page-hero{padding-top:66px}main > section.chat:first-child{padding-top:66px!important}}
