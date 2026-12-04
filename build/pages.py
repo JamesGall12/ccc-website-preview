@@ -147,57 +147,71 @@ PAGES = [
      "desc": "Four simple steps, all online: tell us about you, a free 10-minute chat, send your GP records, then see Dr Howells by video. Then reviews about every 3 months.",
      "eyebrow": "How it works", "h1": "Four simple steps, all online",
      "lead": "Our team helps you at every step. If you get stuck, we call you and talk you through it.",
-     "ticks": ["All by video, from home", "No GP referral needed", "We help with your records", "The same doctor each time"],
+     "full": True,
      "body": """
-<p class="answer"><b>In short:</b> fill in a short form, have a free chat with our team, send a summary of your GP records, then see Dr Howells by video. If he prescribes, you choose the pharmacy and we look after you from then on.</p>
-""" + STEPS + """
-<h2>Step 1: Tell us about you</h2>
-<p>Leave your name and number. It takes about a minute. You don't need a referral from your GP.</p>
-<h2>Step 2: A free 10-minute chat</h2>
-<p>Someone from our team calls you. We ask a few questions, answer yours, and tell you honestly if we think we can help. There's no pressure and nothing to pay.</p>
-<h2>Step 3: Send your health records</h2>
-<p>Dr Howells needs a summary of your GP records before he can see you. This is the step where most people get stuck, so here is the quickest way:</p>
-""" + RECORDS + """
-<p>Stuck? Call us and we'll do it with you.</p>
-<h2>Step 4: See the doctor, by video</h2>
-<p>Dr Howells reads your records first. Then you talk to him by video, from home. He goes through your history, your options and the possible risks, and decides with you what is right.</p>
-<p>You might not be prescribed. If you're not, your £250 is refunded in full.</p>
-<div class="callout"><b>There is no clinic to visit.</b> Every appointment is by video, so you can see us from anywhere in the UK.</div>
-<h2>After your first appointment</h2>
-<ul>
-  <li><b>You choose the pharmacy.</b> We send your prescription to any UK pharmacy you pick.</li>
-  <li><b>Repeat prescriptions every month,</b> with no extra charge.</li>
-  <li><b>A review with Dr Howells about every 3 months,</b> to check how you are and adjust your plan.</li>
-  <li><b>Your own patient portal</b> with your prescriptions, documents and history.</li>
-  <li><b>A direct line to our team</b> if anything comes up.</li>
-</ul>
-<p>See <a href="prices.html">our fees</a> and <a href="eligibility.html">who we can see</a>.</p>
+<section class="steps"><div class="wrap">
+  <div class="step-grid">
+    <div class="step"><h3>Tell us about you</h3><p>Leave your name and number. It takes 1 minute. No GP referral needed.</p></div>
+    <div class="step"><h3>We call you</h3><p>A free 10-minute chat. We answer your questions and tell you honestly if we can help.</p></div>
+    <div class="step"><h3>Send your GP records</h3><p>A summary from your GP. Most people get it from the NHS App in five minutes.</p></div>
+    <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records, then talks to you by video, from home.</p></div>
+  </div>
+  <div class="center"><a class="btn btn-leaf" href="contact.html">Start with step 1</a></div>
+</div></section>
+
+<section class="records" id="records"><div class="wrap grid">
+  <div>
+    <div class="eyebrow" style="color:var(--leaf-2)">Step 3 help</div>
+    <h2>Stuck on your records? We'll help.</h2>
+    <p>This is where most people get stuck. Here's the quickest way. Or call us and we'll do it with you.</p>
+  </div>
+  <div class="rec-list">
+    <div class="rec"><b>England</b><span>NHS App, then Your health, then GP health record</span></div>
+    <div class="rec"><b>Wales</b><span>NHS Wales App, then your GP record summary</span></div>
+    <div class="rec"><b>Scotland and Northern Ireland</b><span>Ask your GP reception for your Summary Care Record</span></div>
+  </div>
+</div></section>
+
+<section class="fees"><div class="wrap">
+  <div class="head"><div class="eyebrow">After your first appointment</div><h2>We stay with you</h2><p>If Dr Howells prescribes, here's what happens next. If he doesn't, your £250 is refunded in full.</p></div>
+  <div class="fee-grid">
+    <div class="fee main"><h3>You choose the pharmacy</h3><p>We send your prescription to any UK pharmacy you pick.</p></div>
+    <div class="fee"><h3>Monthly repeats</h3><p>Repeat prescriptions every month, at no extra charge.</p></div>
+    <div class="fee"><h3>Reviews every 3 months</h3><p>A video check-in with Dr Howells, the same doctor each time.</p></div>
+    <div class="fee"><h3>Your own portal</h3><p>Prescriptions, documents and history in one place.</p></div>
+  </div>
+  <p style="margin-top:24px;font-size:17px"><a href="prices.html" style="font-weight:800;color:var(--forest)">See our fees</a> &nbsp;·&nbsp; <a href="eligibility.html" style="font-weight:800;color:var(--forest)">Who we can see</a></p>
+</div></section>
 """},
 
     # ------------------------------------------------------------ eligibility
     {"slug": "eligibility",
      "title": "Who we can see | Cannabis Clinic Cardiff",
      "desc": "Who can be seen at Cannabis Clinic Cardiff: adults in the UK with a diagnosed mental health or neurodivergent condition who have tried other treatments. Free eligibility chat.",
-     "eyebrow": "Who we can see", "h1": "Can I be seen at Cannabis Clinic Cardiff?",
-     "lead": "Most people find out on the free 10-minute chat. Here is what we look for, so you know before you call.",
+     "eyebrow": "Who we can see", "h1": "Can I be seen here?",
+     "lead": "Most people find out on the free 10-minute chat. Here's what we look for, so you know before you call.",
+     "full": True,
      "body": """
-<p class="answer"><b>In short:</b> you need to be an adult living in the UK, with a diagnosis of a mental health or neurodivergent condition, and to have tried the usual treatments first. You also need a summary of your GP records. You don't need a GP referral.</p>
-<h2>What we look for</h2>
-<ul>
-  <li><b>You are 18 or over</b> and live in the UK.</li>
-  <li><b>You have a diagnosis</b> from a doctor, for a condition like anxiety, depression, PTSD, ADHD, autism or sleep problems. <a href="conditions.html">See the full list</a>.</li>
-  <li><b>You have tried other treatments first,</b> such as talking therapy or licensed medicines, and they haven't helped enough.</li>
-  <li><b>You can send a summary of your GP records.</b> We show you how.</li>
-</ul>
-<h2>What you need to send</h2>
-<p>A summary of your GP records, sometimes called a Summary Care Record. If you have other letters, like from a specialist or a mental health team, send those too. They help Dr Howells understand your history.</p>
-""" + RECORDS + """
-<h2>When we may not be able to help</h2>
-<p>Dr Howells may not be able to prescribe if you have had psychosis, schizophrenia, or bipolar disorder with psychosis or mania. The same applies if you have had a stroke or heart attack in the last 3 months. If any of these apply, tell us on the chat. Dr Howells will look at it himself.</p>
-<p>%s</p>
-<h2>Will I definitely get a prescription?</h2>
-<p>No. Dr Howells decides after reading your records and talking to you. If he does not prescribe, your £250 is refunded in full.</p>
-""" % ph("Wording of this section: Dr Howells to confirm") + CRISIS},
+<section class="fees"><div class="wrap">
+  <div class="head"><div class="eyebrow">What we look for</div><h2>Four things</h2></div>
+  <div class="fee-grid">
+    <div class="fee"><h3>18 or over</h3><p>And living anywhere in the UK.</p></div>
+    <div class="fee"><h3>A diagnosis</h3><p>From a doctor, for a condition like anxiety, ADHD or PTSD. <a href="conditions.html">See the list</a>.</p></div>
+    <div class="fee"><h3>Tried other treatment</h3><p>Such as talking therapy or licensed medicines, and they haven't helped enough.</p></div>
+    <div class="fee"><h3>Your GP records</h3><p>A summary from your GP. <a href="how-it-works.html#records">We show you how</a>.</p></div>
+  </div>
+  <p style="margin-top:24px;font-size:17px"><b>You don't need a GP referral.</b> You can come straight to us.</p>
+</div></section>
+
+<section><div class="wrap" style="max-width:820px">
+  <h2>When we may not be able to help</h2>
+  <p style="margin-top:12px;color:var(--muted)">If you've had psychosis, schizophrenia, or bipolar disorder with psychosis or mania, or a stroke or heart attack in the last 3 months, tell us on the chat. Dr Howells will look at it himself.</p>
+  <p style="margin-top:10px">%s</p>
+  <h2 style="margin-top:40px">Will I definitely get a prescription?</h2>
+  <p style="margin-top:12px;color:var(--muted)">No. Dr Howells decides after reading your records and talking to you. If he doesn't prescribe, your £250 is refunded in full.</p>
+  %s
+</div></section>
+""" % (ph("Wording: Dr Howells to confirm"), CRISIS)},
 
     # ------------------------------------------------------------ conditions hub
     {"slug": "conditions",
