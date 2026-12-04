@@ -55,7 +55,7 @@ STEPS = """<div class="step-grid" style="margin-top:22px">
   <div class="step"><h3>Tell us about you</h3><p>Fill in a short form. It takes 1 minute.</p></div>
   <div class="step"><h3>We call you</h3><p>A free 10-minute chat. Ask us anything you like.</p></div>
   <div class="step"><h3>Send your health records</h3><p>A summary from your GP. We show you how to get it.</p></div>
-  <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records. Then you talk to him by video, from home.</p></div>
+  <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records. Then you talk to him by video, from your home.</p></div>
 </div>"""
 
 RECORDS = """<table class="simple">
@@ -155,7 +155,7 @@ PAGES = [
     <div class="step"><h3>Tell us about you</h3><p>Leave your name and number. It takes 1 minute. No GP referral needed.</p></div>
     <div class="step"><h3>We call you</h3><p>A free 10-minute chat. We answer your questions and tell you honestly if we can help.</p></div>
     <div class="step"><h3>Send your GP records</h3><p>A summary from your GP. Most people get it from the NHS App in five minutes.</p></div>
-    <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records, then talks to you by video, from home.</p></div>
+    <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records, then talks to you by video, from your home.</p></div>
   </div>
   <div class="center"><a class="btn btn-leaf" href="contact.html">Start with step 1</a></div>
 </div></section>
