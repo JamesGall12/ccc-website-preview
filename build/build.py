@@ -133,6 +133,7 @@ def hero(p):
   <h1>%s</h1>
   <p class="lead">%s</p>
   %s
+  <div class="hero-trust"><span>Google 4.8</span><span>Trustpilot 4.2</span><span>Award-winning care</span></div>
 </div></section>""" % (crumbs, p["eyebrow"], p["h1"], p["lead"], ticks)
 
 

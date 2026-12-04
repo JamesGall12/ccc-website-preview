@@ -298,3 +298,88 @@ table.simple th{font-size:14px;text-transform:uppercase;letter-spacing:.06em;col
 .menu .cta a.btn:hover{background:#579a2b}
 @media (max-width:980px){.menu .cta a.btn{text-align:center;justify-content:center;border-bottom:0;margin:0}}
 .chat .ticks li{color:#fff}
+
+/* ---------- Phone layout (v4): shorter pages, thumb-friendly ---------- */
+.hero-trust{display:none}
+@media (max-width:700px){
+  body{font-size:17px}
+  section{padding:44px 0}
+  h2{font-size:28px}
+  .page-hero{padding:28px 0 32px}
+  .page-hero h1{font-size:32px}
+  .page-hero .lead{font-size:17px;margin-top:10px}
+  .page-hero .ticks{grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px}
+  .hero-trust{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:14px;font-weight:700;color:#fff}
+  .hero-trust span::before{content:"★ ";color:#F2B705}
+  .aside{display:none}
+  .page-body{padding:32px 0 44px}
+  .answer{font-size:17px;padding:14px 16px}
+  .prose h2{font-size:26px;margin-top:34px}
+
+  /* home hero: small round photo instead of a full-height portrait */
+  .hero{padding:28px 0 36px}
+  .hero h1{font-size:36px}
+  .hero .lead{font-size:17px;margin:12px 0 18px}
+  .ticks{grid-template-columns:1fr 1fr;gap:6px 14px;font-size:15px;margin-bottom:20px}
+  .ctas .btn{flex:1;justify-content:center}
+  .hero .grid{gap:22px}
+  .hero-photo{display:flex;align-items:center;gap:14px}
+  .hero-photo img{width:72px;height:72px;aspect-ratio:1/1;border-radius:50%;box-shadow:none;flex:none}
+  .namecard{position:static;background:transparent;box-shadow:none;padding:0;color:#fff}
+  .namecard span{color:#CFE3DA}
+  .badges{margin-top:22px;gap:10px}
+  .badge{padding:10px 12px}
+  .badge b{font-size:15px}
+  .badge span{font-size:12px}
+
+  /* conditions: compact two-up tiles */
+  .card-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  .cond{padding:14px}
+  .cond h3{font-size:19px;margin:0}
+  .cond p{display:none}
+  .cond .go{font-size:13px;margin-top:6px}
+
+  /* steps: number on the left, one compact row each */
+  .step-grid{grid-template-columns:1fr!important;gap:10px}
+  .step{display:grid;grid-template-columns:40px 1fr;column-gap:14px;padding:16px 16px}
+  .step::before{grid-row:span 2;margin:0}
+  .step h3{font-size:18px;margin:0}
+  .step p{grid-column:2;font-size:15px}
+
+  /* team: small photo beside the text */
+  .team-grid{gap:12px;margin-top:22px}
+  .person{display:grid;grid-template-columns:92px 1fr;align-items:center}
+  .person img,.person .ph{width:92px;height:100%;min-height:92px;aspect-ratio:auto}
+  .person .ph{font-size:34px}
+  .person div.t{padding:12px 14px}
+  .person h3{font-size:18px}
+  .person p{font-size:14px}
+
+  /* story and community photos shorter */
+  .story img,.community img{aspect-ratio:16/10}
+  .story .grid,.community .grid{gap:22px}
+
+  /* cards with less padding */
+  .fee-grid{gap:10px}
+  .fee{padding:18px 18px}
+  .fee .amt{font-size:34px}
+
+  /* reviews: swipe sideways instead of stacking */
+  .rev-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:22px -16px 0;padding:0 16px 8px}
+  .rev{flex:0 0 84%;scroll-snap-align:start;padding:18px}
+
+  /* FAQs and form */
+  .faq .grid,.chat .grid{gap:22px}
+  details{padding:0 16px}
+  summary{padding:15px 0;font-size:16px}
+  form{padding:20px}
+
+  /* footer: links two-up */
+  footer{padding:40px 0 24px}
+  footer .grid{grid-template-columns:1fr 1fr!important;gap:24px}
+  footer .grid > div:first-child{grid-column:1 / -1}
+  .cta-band{padding:40px 0}
+  .cta-band .btns{width:100%}
+  .cta-band .btns .btn{flex:1;justify-content:center}
+}
+@media (max-width:700px){.ctas .btn{font-size:15px;padding:12px 12px;white-space:nowrap}.ctas{gap:8px}}
