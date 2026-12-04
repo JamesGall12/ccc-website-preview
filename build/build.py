@@ -38,12 +38,7 @@ HEAD = """<!doctype html>
 <div class="demo-note">Design preview. Not live. Wording marked in yellow is waiting for the clinic to confirm.</div>
 """
 
-NAV = """<div class="strip"><div class="wrap">
-  <span>See the doctor by video, anywhere in the UK</span>
-  <span>Free 10-minute chat with our team</span>
-</div></div>
-
-<header>
+NAV = """<header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="img/logo.png" alt="Cannabis Clinic Cardiff"><span><span class="n">Cannabis Clinic</span><span class="c">CARDIFF</span></span></a>
     <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
