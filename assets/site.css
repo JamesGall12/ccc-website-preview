@@ -400,3 +400,11 @@ header .brand .c{color:var(--leaf)}
   .drop a small{color:var(--muted)}
 }
 .menu .cta a.btn{color:#fff}
+
+/* ---------- v6 fixes ---------- */
+.center{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.rec{background:#fff;color:var(--ink)}
+.rec b{color:var(--forest)}
+.rec span{color:var(--muted)}
+.rate a{display:inline-block;white-space:nowrap}
+@media (max-width:700px){.rate a{display:block;margin-top:4px}}

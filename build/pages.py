@@ -265,7 +265,6 @@ PAGES = [
 <h2>Our story</h2>
 <p>Cannabis Clinic Cardiff was founded in 2021 by husband and wife Dr Dave Howells and Sam Ashton. They wanted it to be easier and kinder for people to get help from a specialist doctor, without feeling judged.</p>
 <p>We are a small team in Barry, South Wales. You speak to the same people each time, so you never have to start again from the beginning.</p>
-<div class="chips"><span>Supporting choice</span><span>Giving respect</span><span>Compassion and kindness</span></div>
 <h2>Our team</h2>
 <div class="profile"><img src="img/dave.jpg" alt="Dr Dave Howells"><div><h3 style="margin-top:0">Dr Dave Howells</h3><p class="muted">Consultant Psychiatrist and co-founder. Over 20 years in mental health. Doctor of the Year, Cannabis Industry Awards 2026.</p><p><a href="drdavehowells.html">More about Dave →</a></p></div></div>
 <div class="profile"><img src="img/sam.jpg" alt="Sam Ashton"><div><h3 style="margin-top:0">Sam Ashton</h3><p class="muted">Chief Executive and co-founder. Best Customer Service, Cannabis Industry Awards 2026.</p><p><a href="samashton.html">More about Sam →</a></p></div></div>
