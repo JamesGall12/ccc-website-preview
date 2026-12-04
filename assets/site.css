@@ -383,3 +383,5 @@ table.simple th{font-size:14px;text-transform:uppercase;letter-spacing:.06em;col
   .cta-band .btns .btn{flex:1;justify-content:center}
 }
 @media (max-width:700px){.ctas .btn{font-size:15px;padding:12px 12px;white-space:nowrap}.ctas{gap:8px}}
+.only-phone{display:none!important}
+@media (max-width:700px){.only-phone{display:inline-flex!important}br.only-phone{display:block!important}}

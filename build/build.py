@@ -14,6 +14,7 @@ from pages import PAGES, NAV_HOME_MAIN  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PHONE = "07450 420 420"
 TEL = "tel:+447450420420"
+SMS = "sms:+447450420420?&body=Hi%2C%20I%20found%20you%20on%20your%20website.%20Can%20you%20help%20me%3F%20My%20name%20is%20"
 EMAIL = "info@cannabiscliniccardiff.co.uk"
 PORTAL = "https://portal.canna-clinic.co.uk/login"
 
@@ -95,9 +96,9 @@ CTA_BAND = """<section class="cta-band">
       <h2>Not sure if we can help? Ask us.</h2>
       <p>A free 10-minute chat with our team. We tell you honestly if we can help or not.</p>
     </div>
-    <div class="btns"><a class="btn btn-leaf" href="contact.html">Check if we can help</a><a class="btn btn-ghost" href="{tel}">Call {phone}</a></div>
+    <div class="btns"><a class="btn btn-leaf" href="contact.html">Check if we can help</a><a class="btn btn-ghost only-phone" href="{sms}">Text us</a><a class="btn btn-ghost" href="{tel}">Call {phone}</a></div>
   </div>
-</section>""".format(tel=TEL, phone=PHONE)
+</section>""".format(tel=TEL, phone=PHONE, sms=SMS)
 
 FOOTER = """<footer>
   <div class="wrap">
@@ -108,7 +109,7 @@ FOOTER = """<footer>
       </div>
       <div><h4>About</h4><ul><li><a href="about-us.html">Our story and team</a></li><li><a href="drdavehowells.html">Dr Dave Howells</a></li><li><a href="samashton.html">Sam Ashton</a></li><li><a href="legal-safety.html">Is it legal and safe?</a></li><li><a href="growaccessproject.html">Grow Access Project</a></li></ul></div>
       <div><h4>Patients</h4><ul><li><a href="how-it-works.html">How it works</a></li><li><a href="eligibility.html">Who we can see</a></li><li><a href="conditions.html">What we help with</a></li><li><a href="prices.html">Fees</a></li><li><a href="faq.html">FAQs</a></li><li><a href="medical-cannabis.html">What is medical cannabis?</a></li><li><a href="{portal}">Patient login</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="{tel}">{phone}</a></li><li>Monday to Friday, 9am to 5pm</li><li><a href="mailto:{email}">{email}</a></li><li>Video appointments only. There is no clinic to visit.</li><li><a href="referrals.html">For healthcare professionals</a></li><li><a href="contact.html">Check if we can help</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="{tel}">Call or text {phone}</a></li><li>Monday to Friday, 9am to 5pm</li><li><a href="mailto:{email}">{email}</a></li><li>Video appointments only. There is no clinic to visit.</li><li><a href="referrals.html">For healthcare professionals</a></li><li><a href="contact.html">Check if we can help</a></li></ul></div>
     </div>
     <div class="legal">
       <span>Cannabis Clinic Cardiff is a trading name of Canna Clinic Ltd, company number 13752555. Registered office: The Nave, Romilly Quarter, Porthkerry Road, Barry CF62 7BA. Registered with Healthcare Inspectorate Wales, HIW/00944.</span>
@@ -116,10 +117,10 @@ FOOTER = """<footer>
     </div>
   </div>
 </footer>
-<div class="mobile-cta"><a class="btn btn-leaf" href="contact.html">Check if we can help</a><a class="btn btn-outline" href="{tel}">Call us</a></div>
+<div class="mobile-cta"><a class="btn btn-leaf" href="{sms}">Text us</a><a class="btn btn-outline" href="{tel}">Call us</a></div>
 </body>
 </html>
-""".format(portal=PORTAL, tel=TEL, phone=PHONE, email=EMAIL)
+""".format(portal=PORTAL, tel=TEL, phone=PHONE, email=EMAIL, sms=SMS)
 
 
 def hero(p):
