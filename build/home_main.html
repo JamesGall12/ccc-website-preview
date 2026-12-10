@@ -12,10 +12,10 @@
         <li>We help you get your records</li>
       </ul>
       <div class="ctas">
-        <a class="btn btn-leaf" href="#chat">Check if we can help you</a>
+        <a class="btn btn-leaf" href="#callback">Check if we can help you</a>
         <a class="btn btn-ghost" href="#how">How it works</a>
       </div>
-      <p class="tiny">It takes 1 minute. It's free.</p>
+      <p class="tiny">Free and takes 1 minute. Or call or text <a href="tel:+447450420420" data-track="call" style="color:#fff;font-weight:800">07450 420 420</a></p>
     </div>
     <div class="hero-photo">
       <img src="img/dave.jpg" alt="Dr Dave Howells">
@@ -68,7 +68,7 @@
       <div class="step"><h3>Send your health records</h3><p>This is a summary from your GP. We show you how to get it.</p></div>
       <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records. Then you talk to him by video, from your home.</p></div>
     </div>
-    <div class="center"><a class="btn btn-forest" href="#chat">Check if we can help you</a></div>
+    <div class="center"><a class="btn btn-forest" href="#callback">Check if we can help you</a></div>
   </div>
 </section>
 
@@ -174,20 +174,14 @@
   </div>
 </section>
 
-<section class="chat" id="chat">
+<section class="chat" id="callback">
   <div class="wrap grid">
     <div>
       <div class="eyebrow" style="color:var(--leaf-2)">Start here</div>
       <h2>Check if we can help you</h2>
-      <p class="lead">Leave your name and number. We call you within one working day for a free 10-minute chat. No pressure, and nothing to pay.</p>
+      <p class="lead">Call or text us now, or leave your name and number for a free 10-minute chat. No pressure, and nothing to pay. No health questions here: we ask those on the call.</p>
+      {{CONTACT_BUTTONS}}
     </div>
-    <form onsubmit="event.preventDefault();alert('Design preview only: this form is not connected yet.')">
-      <label>First name<input required autocomplete="given-name"></label>
-      <label>Mobile number<input required type="tel" autocomplete="tel"></label>
-      <label>Best time to call<select><option>Morning</option><option>Afternoon</option><option>Evening</option></select></label>
-      <label>Anything you'd like to ask? (optional)<textarea></textarea></label>
-      <label class="consent"><input type="checkbox" required> I'm happy for Cannabis Clinic Cardiff to call me. See our privacy notice.</label>
-      <button class="btn btn-leaf" type="submit">Call me back</button>
-    </form>
+    {{CALLBACK_FORM}}
   </div>
 </section>

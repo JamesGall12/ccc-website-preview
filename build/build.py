@@ -41,6 +41,8 @@ HEAD = """<!doctype html>
 NAV = """<header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="img/logo.png" alt="Cannabis Clinic Cardiff"><span><span class="n">Cannabis Clinic</span><span class="c">CARDIFF</span></span></a>
+    <a class="head-call" href="{tel}" data-track="call" aria-label="Call us on {phone}">&#9742; Call</a>
+    <span class="head-phone">Call or text <a href="{tel}" data-track="call">{phone}</a></span>
     <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
     <ul class="menu">
       <li class="has-drop"><button onclick="this.parentElement.classList.toggle('open')">About us</button>
@@ -66,14 +68,14 @@ NAV = """<header>
     </ul>
   </div>
 </header>
-""".format(portal=PORTAL)
+""".format(portal=PORTAL, tel=TEL, phone=PHONE)
 
 ASIDE = """<aside class="aside">
   <div class="cta-card">
     <h3>Check if we can help you</h3>
     <p>Leave your name and number. We call you for a free 10-minute chat. No pressure, nothing to pay.</p>
     <a class="btn btn-leaf" href="contact.html">Check if we can help</a>
-    <a class="ph" href="{tel}">Or call {phone}</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span>
+    <a class="ph" href="{tel}" data-track="call">Or call or text {phone}</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span><span class="open-status" data-open-status style="display:block;text-align:center"></span>
     <ul><li>See the doctor by video</li><li>No GP referral needed</li><li>You choose your pharmacy</li></ul>
   </div>
   <div class="trust-card">
@@ -84,15 +86,51 @@ ASIDE = """<aside class="aside">
   </div>
 </aside>""".format(tel=TEL, phone=PHONE)
 
-CTA_BAND = """<section class="cta-band">
-  <div class="wrap">
+RESPONSE_PROMISE = ("We call or text you back within 1 working hour, Monday to Friday, 9am to 5pm. "
+                    "Outside those hours, we get back to you from 9am the next working day.")
+
+
+def callback_form(source, hear=False):
+    """One short callback form, used everywhere. No health questions: those are taken on the call."""
+    hear_field = ""
+    if hear:
+        hear_field = """
+      <label>How did you hear about us? <span class="opt">(optional)</span><select name="heard"><option value="">Choose one</option><option>Google</option><option>Facebook or Instagram</option><option>A friend or family member</option><option>My GP or another professional</option><option>An AI tool like ChatGPT</option><option>Other</option></select></label>"""
+    return """<form class="cb-form" data-source="{source}" novalidate>
+      <div class="cb-fields">
+      <label>First name<input name="first_name" required autocomplete="given-name"></label>
+      <label>Mobile number<input name="mobile" required type="tel" inputmode="tel" autocomplete="tel" placeholder="07..."><span class="why">Only so we can call or text you back. We never share it.</span></label>
+      <fieldset class="pick"><legend>How should we get in touch?</legend>
+        <label><input type="radio" name="contact_by" value="call" checked> Call me</label>
+        <label><input type="radio" name="contact_by" value="text"> Text me first</label>
+      </fieldset>
+      <label>Best time<select name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>{hear}
+      <label class="consent"><input type="checkbox" name="consent" required><span>I'm happy for Cannabis Clinic Cardiff to contact me about my enquiry. See our <a href="privacypolicy.html">privacy notice</a>.</span></label>
+      <button class="btn btn-leaf" type="submit">Call me back</button>
+      <p class="promise">{promise} {ph}</p>
+      </div>
+      <div class="cb-done" hidden><h3>Thanks, we've got your details</h3><p>{promise}</p><p>Can't wait? <a href="{tel}" data-track="call">Call {phone}</a></p></div>
+    </form>""".format(source=source, hear=hear_field, promise=RESPONSE_PROMISE, tel=TEL, phone=PHONE,
+                      ph='<span class="placeholder" style="margin:6px 0 0">1-hour reply to agree with Celyn. Form to connect to Monday at launch</span>')
+
+
+CONTACT_BUTTONS = """<div class="contact-now">
+      <a class="btn btn-leaf" href="{tel}" data-track="call">Call {phone}</a>
+      <a class="btn btn-ghost only-phone" href="{sms}" data-track="text">Text us</a>
+      <span class="hide-phone">Or text us on {phone}</span>
+      <span class="open-status" data-open-status></span>
+    </div>""".format(tel=TEL, phone=PHONE, sms=SMS)
+
+CTA_BAND = """<section class="cta-band" id="callback">
+  <div class="wrap band-grid">
     <div>
       <h2>Not sure if we can help? Ask us.</h2>
-      <p>A free 10-minute chat with our team. We tell you honestly if we can help or not.</p>
+      <p>Leave your name and number for a free 10-minute chat. We tell you honestly if we can help or not. No health questions here: we ask those on the call.</p>
+      {buttons}
     </div>
-    <div class="btns"><a class="btn btn-leaf" href="contact.html">Check if we can help</a><a class="btn btn-ghost only-phone" href="{sms}">Text us</a><a class="btn btn-ghost" href="{tel}">Call {phone}</a></div>
+    {form}
   </div>
-</section>""".format(tel=TEL, phone=PHONE, sms=SMS)
+</section>""".format(buttons=CONTACT_BUTTONS, form=callback_form("cta-band"))
 
 FOOTER = """<footer>
   <div class="wrap">
@@ -111,7 +149,8 @@ FOOTER = """<footer>
     </div>
   </div>
 </footer>
-<div class="mobile-cta"><a class="btn btn-leaf" href="{sms}">Text us</a><a class="btn btn-outline" href="{tel}">Call us</a></div>
+<div class="mobile-cta"><p class="closed-note" hidden>We're closed right now. Text us or leave your number, and we'll be in touch from 9am.</p><div class="row"><a class="btn btn-leaf" href="{tel}" data-track="call">Call</a><a class="btn btn-outline" href="{sms}" data-track="text">Text</a><a class="btn btn-outline" href="#callback" data-track="callback-jump">Call me back</a></div></div>
+<script src="assets/site.js"></script>
 </body>
 </html>
 """.format(portal=PORTAL, tel=TEL, phone=PHONE, email=EMAIL, sms=SMS)
@@ -145,10 +184,9 @@ def render(p):
             out += '<section class="page-body"><div class="wrap grid"><div class="prose">%s</div>%s</div></section>' % (p["body"], ASIDE)
         if not p.get("no_band"):
             out += CTA_BAND
-    foot = FOOTER
-    if p["slug"] == "contact":
-        foot = foot.replace(foot[foot.index('<div class="mobile-cta">'):foot.index("</body>")], "")
-    out += "\n</main>\n" + foot
+    out = out.replace("{{CALLBACK_FORM}}", callback_form(p["slug"], hear=(p["slug"] == "contact")))
+    out = out.replace("{{CONTACT_BUTTONS}}", CONTACT_BUTTONS)
+    out += "\n</main>\n" + FOOTER
     return out
 
 

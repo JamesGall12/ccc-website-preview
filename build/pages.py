@@ -38,12 +38,10 @@ _swaps = [
      '<p>A specialist doctor for mental health, with over 20 years of experience. Dave reads your records himself and is the doctor you talk to.</p><p style="margin-top:10px"><a href="drdavehowells.html" style="font-weight:800;color:var(--forest)">More about Dave →</a></p>'),
     ('<p>Sam started the clinic to make this kind of care kinder and easier to get.</p>',
      '<p>Sam started the clinic to make this kind of care kinder and easier to get.</p><p style="margin-top:10px"><a href="samashton.html" style="font-weight:800;color:var(--forest)">More about Sam →</a></p>'),
-    ('<div class="center"><a class="btn btn-forest" href="#chat">Check if we can help you</a></div>',
-     '<div class="center"><a class="btn btn-forest" href="#chat">Check if we can help you</a> <a class="btn btn-outline" href="how-it-works.html">More on how it works</a></div>'),
+    ('<div class="center"><a class="btn btn-forest" href="#callback">Check if we can help you</a></div>',
+     '<div class="center"><a class="btn btn-forest" href="#callback">Check if we can help you</a> <a class="btn btn-outline" href="how-it-works.html">More on how it works</a></div>'),
     ('Can\'t see your question? Ask us on the free chat.</p>',
      'Can\'t see your question? Ask us on the free chat, or <a href="faq.html" style="font-weight:800;color:var(--forest)">see all FAQs</a>.</p>'),
-    ('I\'m happy for Cannabis Clinic Cardiff to call me. See our privacy notice.',
-     'I\'m happy for Cannabis Clinic Cardiff to call me. See our <a href="privacypolicy.html">privacy notice</a>.'),
 ]
 for a, b in _swaps:
     assert a in _home, a[:60]
@@ -383,27 +381,20 @@ PAGES = [
      "lead": "Leave your name and number. We call you for a free 10-minute chat. No pressure, and nothing to pay.",
      "full": True, "no_band": True, "no_hero": True,
      "body": """
-<section class="chat" style="padding-top:40px">
+<section class="chat" id="callback" style="padding-top:40px">
   <div class="wrap grid">
     <div>
       <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Check if we can help you</div>
       <div class="eyebrow" style="color:var(--leaf-2)">Start here</div>
       <h1 style="font-size:clamp(34px,5vw,52px)">Check if we can help you</h1>
-      <p class="lead">Leave your name and number. A real person from our team calls you for a free 10-minute chat. No pressure, and nothing to pay.</p>
+      <p class="lead">Call or text us now, or leave your name and number. A real person from our team gets back to you for a free 10-minute chat. No pressure, and nothing to pay.</p>
+      {{CONTACT_BUTTONS}}
       <ul class="ticks" style="margin-top:22px"><li>Free, no pressure</li><li>No GP referral needed</li><li>See the doctor by video</li><li>You choose your pharmacy</li></ul>
     </div>
-    <form onsubmit="event.preventDefault();alert('Design preview only: this form is not connected yet.')">
-      <label>First name<input required autocomplete="given-name"></label>
-      <label>Mobile number<input required type="tel" autocomplete="tel"></label>
-      <label>Email (optional)<input type="email" autocomplete="email"></label>
-      <label>Best time to call<select><option>Morning</option><option>Afternoon</option><option>Any time</option></select></label>
-      <label>How did you hear about us?<select><option>Google</option><option>Facebook or Instagram</option><option>A friend or family member</option><option>My GP or another professional</option><option>An AI tool like ChatGPT</option><option>Other</option></select></label>
-      <label class="consent"><input type="checkbox" required> I'm happy for Cannabis Clinic Cardiff to call me. See our <a href="privacypolicy.html">privacy notice</a>.</label>
-      <button class="btn btn-leaf" type="submit">Call me back</button>
-    </form>
+    {{CALLBACK_FORM}}
   </div>
   <div class="wrap">
-    <p class="lead" style="margin-top:28px"><a class="btn btn-leaf only-phone" href="%s" style="margin:0 8px 12px 0">Text us instead</a><br class="only-phone">Rather talk now? Call <a href="%s" style="color:#fff;font-weight:800">%s</a> or email <a href="mailto:info@cannabiscliniccardiff.co.uk" style="color:#fff;font-weight:800">info@cannabiscliniccardiff.co.uk</a></p>
+    <p class="tiny" style="margin-top:28px">Prefer email? <a href="mailto:info@cannabiscliniccardiff.co.uk" style="color:#fff;font-weight:800">info@cannabiscliniccardiff.co.uk</a>. Please don't send health details by email or text. We ask about those on the call.</p>
     <p class="tiny">%s</p>
   </div>
 </section>
@@ -412,7 +403,7 @@ PAGES = [
   <p style="margin-top:18px">Healthcare professional? See <a href="referrals.html" style="font-weight:800;color:var(--forest)">how to refer a patient</a>.</p>
   %s
 </div></section>
-""" % (SMS, TEL, PHONE, "Lines are open Monday to Friday, 9am to 5pm. Leave your details any time and we call you back on the next working day. " + ph("Form to be connected to the clinic's enquiry form at launch"), CRISIS)},
+""" % ("Lines are open Monday to Friday, 9am to 5pm. You can leave your details or text us any time.", CRISIS)},
 
     # ------------------------------------------------------------ referrals
     {"slug": "referrals",
