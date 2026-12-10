@@ -530,3 +530,15 @@ fieldset.pick input{width:18px;height:18px;padding:0}
   .reviews .rate{margin-top:26px}
   .help .card-grid{margin-top:26px}
 }
+/* One phone screen per block (10 Dec): hero / ratings + press / reviews */
+.proof{background:var(--sand);padding:40px 0 8px}
+.proof .badges{margin-top:0}
+.proof .badge.rev{border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,30,25,.05)}
+.proof .press{background:transparent;border-bottom:0}
+:root{--hdr:76px;--bar:72px}
+@media (max-width:700px){
+  .hero{min-height:calc(100svh - var(--hdr) - var(--bar));display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}
+  .proof{min-height:calc(100svh - var(--hdr) - var(--bar));display:flex;flex-direction:column;justify-content:center;gap:36px;padding:48px 0}
+  .proof .press{padding:0;border:0}
+  .reviews{min-height:calc(100svh - var(--hdr) - var(--bar));display:flex;flex-direction:column;justify-content:center}
+}
