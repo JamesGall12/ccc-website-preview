@@ -421,8 +421,8 @@ main > section.chat:first-child{padding-top:76px!important}
 /* ---------- v9: off-white header, green page tops with a soft fade ---------- */
 header{background:#FAF7F0}
 @media (max-width:980px){.menu{background:#FAF7F0}}
-.hero,.page-hero,main > section.chat:first-child{background:linear-gradient(180deg,#FAF7F0 0px,#F3F2EB 17px,#E0E3DC 34px,#C4CEC6 51px,#A2B4AC 68px,#7D9890 85px,#587B73 102px,#366159 119px,#1A4C43 136px,#073D34 153px,#00382F 170px,var(--forest) 100%)}
-@media (max-width:700px){.hero,.page-hero,main > section.chat:first-child{background:linear-gradient(180deg,#FAF7F0 0px,#F3F2EB 12px,#E0E3DC 24px,#C4CEC6 36px,#A2B4AC 48px,#7D9890 60px,#587B73 72px,#366159 84px,#1A4C43 96px,#073D34 108px,#00382F 120px,var(--forest) 100%)}}
+.hero,.page-hero,main > section.chat:first-child{background:linear-gradient(180deg,#FAF7F0 0px,#F3F2EB 10px,#E0E3DC 21px,#C4CEC6 32px,#A2B4AC 42px,#7D9890 52px,#587B73 63px,#366159 74px,#1A4C43 84px,#073D34 94px,#00382F 105px,var(--forest) 100%)}
+@media (max-width:700px){.hero,.page-hero,main > section.chat:first-child{background:linear-gradient(180deg,#FAF7F0 0px,#F3F2EB 8px,#E0E3DC 15px,#C4CEC6 22px,#A2B4AC 30px,#7D9890 38px,#587B73 45px,#366159 52px,#1A4C43 60px,#073D34 68px,#00382F 75px,var(--forest) 100%)}}
 
 /* ---- Enquiry upgrades (10 Dec): callback form, call/text everywhere, out-of-hours ---- */
 .head-call{display:none}
