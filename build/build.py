@@ -78,7 +78,7 @@ ASIDE = """<aside class="aside">
   </div>
   <div class="trust-card">
     <div class="row"><img src="img/google.png" alt="Google">4.8 out of 5</div>
-    <div class="row"><img src="img/trustpilot.png" alt="Trustpilot">4.2 out of 5</div>
+    <div class="row"><img src="img/trustpilot.png" alt="Trustpilot">4.4 out of 5</div>
     <small>Doctor of the Year and Best Customer Service, Cannabis Industry Awards 2026</small>
     <small>Registered with Healthcare Inspectorate Wales (HIW/00944)</small>
   </div>
@@ -162,7 +162,7 @@ def hero(p):
   <h1>%s</h1>
   <p class="lead">%s</p>
   %s
-  <div class="hero-trust"><span>Google 4.8</span><span>Trustpilot 4.2</span><span>Award-winning care</span></div>
+  <div class="hero-trust"><span>Google 4.8</span><span>Trustpilot 4.4</span><span>Award-winning care</span></div>
 </div></section>""" % (crumbs, p["eyebrow"], p["h1"], p["lead"], ticks)
 
 
