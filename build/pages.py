@@ -266,7 +266,7 @@ PAGES = [
 <h2>Our team</h2>
 <div class="profile"><img src="img/dave.jpg" alt="Dr Dave Howells"><div><h3 style="margin-top:0">Dr Dave Howells</h3><p class="muted">Consultant Psychiatrist and co-founder. Over 20 years in mental health. Doctor of the Year, Cannabis Industry Awards 2026.</p><p><a href="drdavehowells.html">More about Dave →</a></p></div></div>
 <div class="profile"><img src="img/sam.jpg" alt="Sam Ashton"><div><h3 style="margin-top:0">Sam Ashton</h3><p class="muted">Chief Executive and co-founder. Best Customer Service, Cannabis Industry Awards 2026.</p><p><a href="samashton.html">More about Sam →</a></p></div></div>
-<p><b>Celyn</b>, Executive Assistant, is usually the first person you'll speak to. Celyn guides you through every step.</p>
+<div class="profile"><img src="img/celyn.jpg" alt="Celyn, Executive Assistant"><div><h3 style="margin-top:0">Celyn</h3><p class="muted">Executive Assistant.</p><p>Celyn is usually the first person you'll speak to, and guides you through every step.</p></div></div>
 <h2>Regulated and registered</h2>
 <ul>
   <li>Registered with Healthcare Inspectorate Wales (HIW), registration number HIW/00944.</li>
