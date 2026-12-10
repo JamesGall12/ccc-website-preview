@@ -489,3 +489,8 @@ fieldset.pick input{width:18px;height:18px;padding:0}
 .g-pill .stars{color:#FBBC04;font-size:14px;letter-spacing:1px}
 .g-pill b{color:var(--ink)!important;font-size:15px}
 .g-pill .stars{line-height:1;margin-top:-1px}
+.g-pill{gap:9px;padding:7px 14px}
+.g-pill img{height:18px;display:block}
+.g-pill .stars{display:inline-flex;align-items:center;gap:2px;margin:0;line-height:0}
+.g-pill .stars svg{width:15px;height:15px;fill:#FBBC04;display:block}
+.g-pill b{line-height:1;display:block}
