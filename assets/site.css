@@ -468,3 +468,24 @@ fieldset.pick input{width:18px;height:18px;padding:0}
 .call-line{margin-top:18px;color:#CFE3DA;font-weight:700}
 .call-line a{color:#fff;font-weight:800;white-space:nowrap}
 @media (max-width:980px){.is-closed .mobile-cta .row a:nth-child(2){background:#fff;color:var(--forest);border-color:var(--forest)}.is-closed .mobile-cta .row a:first-child{background:var(--leaf);color:#fff;border-color:var(--leaf)}body{padding-bottom:72px}}
+/* Home hero, option 3 (10 Dec): doctor line, headline, one line, one button */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.doc-line{display:none;gap:14px;align-items:center;margin-bottom:18px}
+.doc-line img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.25);flex:none}
+.doc-line span{color:#CFE3DA;font-size:15px;line-height:1.35}
+.doc-line b{color:#fff;display:block;font-size:17px}
+.hero .lead{margin:16px 0 24px}
+.hero-btn{font-size:17px;padding:15px 28px}
+.hero-trust-line{color:#CFE3DA;font-size:15px;font-weight:600;margin-top:14px}
+.hero-trust-line b{color:#fff}
+@media (max-width:700px){
+  .doc-line{display:flex}
+  .hero .hero-photo{display:none}
+  .hero-btn{width:100%;justify-content:center}
+}
+.hero-trust-line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+.g-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 12px}
+.g-pill img{height:18px;width:auto}
+.g-pill .stars{color:#FBBC04;font-size:14px;letter-spacing:1px}
+.g-pill b{color:var(--ink)!important;font-size:15px}
+.g-pill .stars{line-height:1;margin-top:-1px}

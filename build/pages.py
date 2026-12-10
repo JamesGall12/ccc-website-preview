@@ -21,8 +21,6 @@ SMS = "sms:+447450420420?&body=Hey%2C%20I%20just%20found%20your%20service%20onli
 # ---------------------------------------------------------------- home
 _home = open(os.path.join(os.path.dirname(__file__), "home_main.html")).read()
 _swaps = [
-    ('<div class="kicker"><b>Cannabis Clinic Cardiff</b> · a medical cannabis clinic for the whole UK</div>\n      <h1>Medical cannabis care,<br>made simple.</h1>',
-     '<div class="kicker">A medical cannabis clinic for the whole UK</div>\n      <h1>Medical cannabis care,<br>made simple.</h1>'),
     ('<a class="cond" href="#"><h3>ADHD</h3>', '<a class="cond" href="adhd.html"><h3>ADHD</h3>'),
     ('<a class="cond" href="#"><h3>Anxiety</h3>', '<a class="cond" href="anxiety.html"><h3>Anxiety</h3>'),
     ('<a class="cond" href="#"><h3>PTSD</h3>', '<a class="cond" href="ptsd.html"><h3>PTSD</h3>'),
