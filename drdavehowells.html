@@ -12,15 +12,13 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=e0adba98">
 </head>
 <body>
 <div class="demo-note">Design preview. Not live. Wording marked in yellow is waiting for the clinic to confirm.</div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="img/logo.png" alt="Cannabis Clinic Cardiff"><span><span class="n">Cannabis Clinic</span><span class="c">CARDIFF</span></span></a>
-    <a class="head-call" href="tel:+447450420420" data-track="call" aria-label="Call us on 07450 420 420">&#9742; Call</a>
-    <span class="head-phone">Call or text <a href="tel:+447450420420" data-track="call">07450 420 420</a></span>
     <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
     <ul class="menu">
       <li class="has-drop"><button onclick="this.parentElement.classList.toggle('open')">About us</button>
@@ -76,7 +74,7 @@
     <h3>Check if we can help you</h3>
     <p>Leave your name and number. We call you for a free 10-minute chat. No pressure, nothing to pay.</p>
     <a class="btn btn-leaf" href="contact.html">Check if we can help</a>
-    <a class="ph" href="tel:+447450420420" data-track="call">Or call or text 07450 420 420</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span><span class="open-status" data-open-status style="display:block;text-align:center"></span>
+    <a class="ph" href="tel:+447450420420" data-track="call">Or call or text 07450 420 420</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span>
     <ul><li>See the doctor by video</li><li>No GP referral needed</li><li>You choose your pharmacy</li></ul>
   </div>
   <div class="trust-card">
@@ -89,28 +87,19 @@
   <div class="wrap band-grid">
     <div>
       <h2>Not sure if we can help? Ask us.</h2>
-      <p>Leave your name and number for a free 10-minute chat. We tell you honestly if we can help or not. No health questions here: we ask those on the call.</p>
-      <div class="contact-now">
-      <a class="btn btn-leaf" href="tel:+447450420420" data-track="call">Call 07450 420 420</a>
-      <a class="btn btn-ghost only-phone" href="sms:+447450420420?&body=Hey%2C%20I%20just%20found%20your%20service%20online.%20I%27m%20just%20looking%20to%20see%20how%20it%20all%20works%2C%20thanks%21" data-track="text">Text us</a>
-      <span class="hide-phone">Or text us on 07450 420 420</span>
-      <span class="open-status" data-open-status></span>
-    </div>
+      <p>Leave your name and number for a free 10-minute chat.</p>
+      <p class="call-line">Or call or text <a href="tel:+447450420420" data-track="call">07450 420 420</a></p>
     </div>
     <form class="cb-form" data-source="cta-band" novalidate>
       <div class="cb-fields">
       <label>First name<input name="first_name" required autocomplete="given-name"></label>
       <label>Mobile number<input name="mobile" required type="tel" inputmode="tel" autocomplete="tel" placeholder="07..."><span class="why">Only so we can call or text you back. We never share it.</span></label>
-      <fieldset class="pick"><legend>How should we get in touch?</legend>
-        <label><input type="radio" name="contact_by" value="call" checked> Call me</label>
-        <label><input type="radio" name="contact_by" value="text"> Text me first</label>
-      </fieldset>
       <label>Best time<select name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>
       <label class="consent"><input type="checkbox" name="consent" required><span>I'm happy for Cannabis Clinic Cardiff to contact me about my enquiry. See our <a href="privacypolicy.html">privacy notice</a>.</span></label>
       <button class="btn btn-leaf" type="submit">Call me back</button>
-      <p class="promise">We call or text you back within 1 working hour, Monday to Friday, 9am to 5pm. Outside those hours, we get back to you from 9am the next working day. <span class="placeholder" style="margin:6px 0 0">1-hour reply to agree with Celyn. Form to connect to Monday at launch</span></p>
+      <p class="promise">We'll get back to you within 1 working hour (Monday to Friday, 9am to 5pm). <span class="placeholder" style="margin:6px 0 0">Reply time to agree with Celyn</span></p>
       </div>
-      <div class="cb-done" hidden><h3>Thanks, we've got your details</h3><p>We call or text you back within 1 working hour, Monday to Friday, 9am to 5pm. Outside those hours, we get back to you from 9am the next working day.</p><p>Can't wait? <a href="tel:+447450420420" data-track="call">Call 07450 420 420</a></p></div>
+      <div class="cb-done" hidden><h3>Thanks, we've got your details</h3><p>We'll get back to you within 1 working hour (Monday to Friday, 9am to 5pm).</p><p>Can't wait? <a href="tel:+447450420420" data-track="call">Call 07450 420 420</a></p></div>
     </form>
   </div>
 </section>
@@ -132,7 +121,7 @@
     </div>
   </div>
 </footer>
-<div class="mobile-cta"><p class="closed-note" hidden>We're closed right now. Text us or leave your number, and we'll be in touch from 9am.</p><div class="row"><a class="btn btn-leaf" href="tel:+447450420420" data-track="call">Call</a><a class="btn btn-outline" href="sms:+447450420420?&body=Hey%2C%20I%20just%20found%20your%20service%20online.%20I%27m%20just%20looking%20to%20see%20how%20it%20all%20works%2C%20thanks%21" data-track="text">Text</a><a class="btn btn-outline" href="#callback" data-track="callback-jump">Call me back</a></div></div>
-<script src="assets/site.js"></script>
+<div class="mobile-cta"><div class="row"><a class="btn btn-leaf" href="tel:+447450420420" data-track="call">Call us</a><a class="btn btn-outline" href="sms:+447450420420?&body=Hey%2C%20I%20just%20found%20your%20service%20online.%20I%27m%20just%20looking%20to%20see%20how%20it%20all%20works%2C%20thanks%21" data-track="text">Text us</a></div></div>
+<script src="assets/site.js?v=25c86e53"></script>
 </body>
 </html>

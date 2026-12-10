@@ -32,7 +32,7 @@ HEAD = """<!doctype html>
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v={ver}">
 </head>
 <body>
 <div class="demo-note">Design preview. Not live. Wording marked in yellow is waiting for the clinic to confirm.</div>
@@ -41,8 +41,6 @@ HEAD = """<!doctype html>
 NAV = """<header>
   <div class="wrap nav">
     <a class="brand" href="index.html"><img src="img/logo.png" alt="Cannabis Clinic Cardiff"><span><span class="n">Cannabis Clinic</span><span class="c">CARDIFF</span></span></a>
-    <a class="head-call" href="{tel}" data-track="call" aria-label="Call us on {phone}">&#9742; Call</a>
-    <span class="head-phone">Call or text <a href="{tel}" data-track="call">{phone}</a></span>
     <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
     <ul class="menu">
       <li class="has-drop"><button onclick="this.parentElement.classList.toggle('open')">About us</button>
@@ -75,7 +73,7 @@ ASIDE = """<aside class="aside">
     <h3>Check if we can help you</h3>
     <p>Leave your name and number. We call you for a free 10-minute chat. No pressure, nothing to pay.</p>
     <a class="btn btn-leaf" href="contact.html">Check if we can help</a>
-    <a class="ph" href="{tel}" data-track="call">Or call or text {phone}</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span><span class="open-status" data-open-status style="display:block;text-align:center"></span>
+    <a class="ph" href="{tel}" data-track="call">Or call or text {phone}</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span>
     <ul><li>See the doctor by video</li><li>No GP referral needed</li><li>You choose your pharmacy</li></ul>
   </div>
   <div class="trust-card">
@@ -86,8 +84,7 @@ ASIDE = """<aside class="aside">
   </div>
 </aside>""".format(tel=TEL, phone=PHONE)
 
-RESPONSE_PROMISE = ("We call or text you back within 1 working hour, Monday to Friday, 9am to 5pm. "
-                    "Outside those hours, we get back to you from 9am the next working day.")
+RESPONSE_PROMISE = "We'll get back to you within 1 working hour (Monday to Friday, 9am to 5pm)."
 
 
 def callback_form(source, hear=False):
@@ -100,10 +97,6 @@ def callback_form(source, hear=False):
       <div class="cb-fields">
       <label>First name<input name="first_name" required autocomplete="given-name"></label>
       <label>Mobile number<input name="mobile" required type="tel" inputmode="tel" autocomplete="tel" placeholder="07..."><span class="why">Only so we can call or text you back. We never share it.</span></label>
-      <fieldset class="pick"><legend>How should we get in touch?</legend>
-        <label><input type="radio" name="contact_by" value="call" checked> Call me</label>
-        <label><input type="radio" name="contact_by" value="text"> Text me first</label>
-      </fieldset>
       <label>Best time<select name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>{hear}
       <label class="consent"><input type="checkbox" name="consent" required><span>I'm happy for Cannabis Clinic Cardiff to contact me about my enquiry. See our <a href="privacypolicy.html">privacy notice</a>.</span></label>
       <button class="btn btn-leaf" type="submit">Call me back</button>
@@ -111,21 +104,16 @@ def callback_form(source, hear=False):
       </div>
       <div class="cb-done" hidden><h3>Thanks, we've got your details</h3><p>{promise}</p><p>Can't wait? <a href="{tel}" data-track="call">Call {phone}</a></p></div>
     </form>""".format(source=source, hear=hear_field, promise=RESPONSE_PROMISE, tel=TEL, phone=PHONE,
-                      ph='<span class="placeholder" style="margin:6px 0 0">1-hour reply to agree with Celyn. Form to connect to Monday at launch</span>')
+                      ph='<span class="placeholder" style="margin:6px 0 0">Reply time to agree with Celyn</span>')
 
 
-CONTACT_BUTTONS = """<div class="contact-now">
-      <a class="btn btn-leaf" href="{tel}" data-track="call">Call {phone}</a>
-      <a class="btn btn-ghost only-phone" href="{sms}" data-track="text">Text us</a>
-      <span class="hide-phone">Or text us on {phone}</span>
-      <span class="open-status" data-open-status></span>
-    </div>""".format(tel=TEL, phone=PHONE, sms=SMS)
+CONTACT_BUTTONS = """<p class="call-line">Or call or text <a href="{tel}" data-track="call">{phone}</a></p>""".format(tel=TEL, phone=PHONE)
 
 CTA_BAND = """<section class="cta-band" id="callback">
   <div class="wrap band-grid">
     <div>
       <h2>Not sure if we can help? Ask us.</h2>
-      <p>Leave your name and number for a free 10-minute chat. We tell you honestly if we can help or not. No health questions here: we ask those on the call.</p>
+      <p>Leave your name and number for a free 10-minute chat.</p>
       {buttons}
     </div>
     {form}
@@ -149,11 +137,18 @@ FOOTER = """<footer>
     </div>
   </div>
 </footer>
-<div class="mobile-cta"><p class="closed-note" hidden>We're closed right now. Text us or leave your number, and we'll be in touch from 9am.</p><div class="row"><a class="btn btn-leaf" href="{tel}" data-track="call">Call</a><a class="btn btn-outline" href="{sms}" data-track="text">Text</a><a class="btn btn-outline" href="#callback" data-track="callback-jump">Call me back</a></div></div>
-<script src="assets/site.js"></script>
+<div class="mobile-cta"><div class="row"><a class="btn btn-leaf" href="{tel}" data-track="call">Call us</a><a class="btn btn-outline" href="{sms}" data-track="text">Text us</a></div></div>
+<script src="assets/site.js?v=__JSVER__"></script>
 </body>
 </html>
 """.format(portal=PORTAL, tel=TEL, phone=PHONE, email=EMAIL, sms=SMS)
+
+
+def _ver(rel):
+    """Short content hash, so browsers load a changed file straight away."""
+    import hashlib
+    with open(os.path.join(ROOT, rel), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
 
 
 def hero(p):
@@ -172,7 +167,7 @@ def hero(p):
 
 
 def render(p):
-    out = HEAD.format(title=p["title"], desc=p["desc"]) + NAV + "<main>\n"
+    out = HEAD.format(title=p["title"], desc=p["desc"], ver=_ver("assets/site.css")) + NAV + "<main>\n"
     if p["slug"] == "index":
         out += NAV_HOME_MAIN
     else:
@@ -186,7 +181,7 @@ def render(p):
             out += CTA_BAND
     out = out.replace("{{CALLBACK_FORM}}", callback_form(p["slug"], hear=(p["slug"] == "contact")))
     out = out.replace("{{CONTACT_BUTTONS}}", CONTACT_BUTTONS)
-    out += "\n</main>\n" + FOOTER
+    out += "\n</main>\n" + FOOTER.replace("__JSVER__", _ver("assets/site.js"))
     return out
 
 

@@ -387,15 +387,14 @@ PAGES = [
       <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Check if we can help you</div>
       <div class="eyebrow" style="color:var(--leaf-2)">Start here</div>
       <h1 style="font-size:clamp(34px,5vw,52px)">Check if we can help you</h1>
-      <p class="lead">Call or text us now, or leave your name and number. A real person from our team gets back to you for a free 10-minute chat. No pressure, and nothing to pay.</p>
+      <p class="lead">Leave your name and number. A real person from our team gets back to you for a free 10-minute chat. No pressure, and nothing to pay.</p>
       {{CONTACT_BUTTONS}}
       <ul class="ticks" style="margin-top:22px"><li>Free, no pressure</li><li>No GP referral needed</li><li>See the doctor by video</li><li>You choose your pharmacy</li></ul>
     </div>
     {{CALLBACK_FORM}}
   </div>
   <div class="wrap">
-    <p class="tiny" style="margin-top:28px">Prefer email? <a href="mailto:info@cannabiscliniccardiff.co.uk" style="color:#fff;font-weight:800">info@cannabiscliniccardiff.co.uk</a>. Please don't send health details by email or text. We ask about those on the call.</p>
-    <p class="tiny">%s</p>
+    <p class="tiny" style="margin-top:28px">Prefer email? <a href="mailto:info@cannabiscliniccardiff.co.uk" style="color:#fff;font-weight:800">info@cannabiscliniccardiff.co.uk</a>. %s</p>
   </div>
 </section>
 <section class="page-body"><div class="wrap">
@@ -403,7 +402,7 @@ PAGES = [
   <p style="margin-top:18px">Healthcare professional? See <a href="referrals.html" style="font-weight:800;color:var(--forest)">how to refer a patient</a>.</p>
   %s
 </div></section>
-""" % ("Lines are open Monday to Friday, 9am to 5pm. You can leave your details or text us any time.", CRISIS)},
+""" % ("Lines are open Monday to Friday, 9am to 5pm.", CRISIS)},
 
     # ------------------------------------------------------------ referrals
     {"slug": "referrals",

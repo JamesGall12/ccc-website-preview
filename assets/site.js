@@ -24,11 +24,6 @@
   var weekday = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].indexOf(now.day) > -1;
   var open = weekday && now.mins >= 9 * 60 && now.mins < 17 * 60;
   document.documentElement.classList.add(open ? 'is-open' : 'is-closed');
-  document.querySelectorAll('[data-open-status]').forEach(function (el) {
-    el.textContent = open ? 'Open now. Lines close at 5pm.' : 'Closed now. Text us or leave your number.';
-  });
-  var note = document.querySelector('.mobile-cta .closed-note');
-  if (note && !open) note.hidden = false;
 
   // 2. Callback forms
   document.querySelectorAll('form.cb-form').forEach(function (f) {
@@ -43,8 +38,7 @@
       var ok = f.checkValidity() && digits.replace(/\D/g, '').length >= 10;
       tel.setCustomValidity(digits.replace(/\D/g, '').length >= 10 ? '' : 'Please enter a UK mobile number');
       if (!ok) { f.reportValidity(); return; }
-      var by = f.querySelector('input[name="contact_by"]:checked');
-      track('form_submit', { form: f.dataset.source, contact_by: by ? by.value : '' });
+      track('form_submit', { form: f.dataset.source });
       // At launch: send to the clinic's form service (Fillout / Make webhook) so it lands on the Monday board.
       f.querySelector('.cb-fields').hidden = true;
       f.querySelector('.cb-done').hidden = false;
