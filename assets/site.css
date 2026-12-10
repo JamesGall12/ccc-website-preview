@@ -519,3 +519,14 @@ fieldset.pick input{width:18px;height:18px;padding:0}
 @media (max-width:1100px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
 .rev .stars{color:#F2B705}
 .plain a{color:var(--forest);font-weight:800;white-space:nowrap}
+/* Phone spacing (10 Dec): more air between the top sections */
+@media (max-width:700px){
+  .hero{padding-bottom:48px}
+  .hero .badges{margin-top:36px}
+  .press{padding:32px 0 30px;border-bottom:1px solid var(--line)}
+  .press .marquee{margin-top:16px}
+  main > section:not(.hero):not(.chat):not(.cta-band){padding-top:60px;padding-bottom:60px}
+  .reviews .rev-grid{margin-top:26px}
+  .reviews .rate{margin-top:26px}
+  .help .card-grid{margin-top:26px}
+}
