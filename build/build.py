@@ -98,7 +98,7 @@ def callback_form(source, hear=False):
       <label>First name<input name="first_name" required autocomplete="given-name"></label>
       <label>Mobile number<input name="mobile" required type="tel" inputmode="tel" autocomplete="tel" placeholder="07..."><span class="why">Only so we can call or text you back. We never share it.</span></label>
       <label>Best time<select name="best_time"><option>Any time</option><option>Morning</option><option>Afternoon</option></select></label>{hear}
-      <label class="consent"><input type="checkbox" name="consent" required><span>I'm happy for Cannabis Clinic Cardiff to contact me about my enquiry. See our <a href="privacypolicy.html">privacy notice</a>.</span></label>
+      <label class="consent"><input type="checkbox" name="consent" required><span>I'm happy for Cannabis Clinic Cardiff to call or text me about this. See our <a href="privacypolicy.html">privacy notice</a>.</span></label>
       <button class="btn btn-leaf" type="submit">Call me back</button>
       <p class="promise">{promise} {ph}</p>
       </div>

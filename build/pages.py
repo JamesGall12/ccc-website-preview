@@ -1,7 +1,8 @@
 """Page text for the Cannabis Clinic Cardiff preview site.
 
-Rules used throughout (from the website plan, Nov 2026):
-- Plain words a 12-year-old can follow. Short sentences.
+Rules used throughout (from the website plan, Nov 2026; tightened 10 Dec 2026):
+- Words a 12-year-old can follow. Short sentences, one idea each.
+- Everyday words. If a medical word has to stay, explain it once in brackets.
 - No claims about what the medicine does, no product promotion, no dosing.
 - Every page answers: is this for me, what does it cost, what happens next.
 - One main action: "Check if we can help" (contact.html).
@@ -20,82 +21,45 @@ SMS = "sms:+447450420420?&body=Hi%20Cannabis%20Clinic%20Cardiff%2C%20I%27ve%20ju
 
 # ---------------------------------------------------------------- home
 _home = open(os.path.join(os.path.dirname(__file__), "home_main.html")).read()
-_swaps = [
-    ('<a class="cond" href="#"><h3>ADHD</h3>', '<a class="cond" href="adhd.html"><h3>ADHD</h3>'),
-    ('<a class="cond" href="#"><h3>Anxiety</h3>', '<a class="cond" href="anxiety.html"><h3>Anxiety</h3>'),
-    ('<a class="cond" href="#"><h3>PTSD</h3>', '<a class="cond" href="ptsd.html"><h3>PTSD</h3>'),
-    ('<a class="cond" href="#"><h3>Depression</h3>', '<a class="cond" href="conditions.html"><h3>Depression</h3>'),
-    ('<a class="cond" href="#"><h3>Sleep problems</h3>', '<a class="cond" href="conditions.html"><h3>Sleep problems</h3>'),
-    ('<a class="cond" href="#"><h3>Autism</h3>', '<a class="cond" href="conditions.html"><h3>Autism</h3>'),
-    ('<span class="go">Read about depression →</span>', '<span class="go">See all conditions →</span>'),
-    ('<span class="go">Read about sleep →</span>', '<span class="go">See all conditions →</span>'),
-    ('<span class="go">Read about autism →</span>', '<span class="go">See all conditions →</span>'),
-    ('https://www.cannabiscliniccardiff.co.uk/prices', 'prices.html'),
-    ('<div class="role">Pharmacist, co-founder</div>', '<div class="role">Chief Executive, co-founder</div>'),
-    ('<p>A specialist doctor for mental health, with over 20 years of experience. Dave reads your records himself and is the doctor you talk to.</p>',
-     '<p>A specialist doctor for mental health, with over 20 years of experience. Dave reads your records himself and is the doctor you talk to.</p><p style="margin-top:10px"><a href="drdavehowells.html" style="font-weight:800;color:var(--forest)">More about Dave →</a></p>'),
-    ('<p>Sam started the clinic to make this kind of care kinder and easier to get.</p>',
-     '<p>Sam started the clinic to make this kind of care kinder and easier to get.</p><p style="margin-top:10px"><a href="samashton.html" style="font-weight:800;color:var(--forest)">More about Sam →</a></p>'),
-    ('<div class="center"><a class="btn btn-forest" href="#callback">Check if we can help you</a></div>',
-     '<div class="center"><a class="btn btn-forest" href="#callback">Check if we can help you</a> <a class="btn btn-outline" href="how-it-works.html">More on how it works</a></div>'),
-    ('Can\'t see your question? Ask us on the free chat.</p>',
-     'Can\'t see your question? Ask us on the free chat, or <a href="faq.html" style="font-weight:800;color:var(--forest)">see all FAQs</a>.</p>'),
-]
-for a, b in _swaps:
-    assert a in _home, a[:60]
-    _home = _home.replace(a, b)
 NAV_HOME_MAIN = _home
 
 # ---------------------------------------------------------------- shared bits
-STEPS = """<div class="step-grid" style="margin-top:22px">
-  <div class="step"><h3>Tell us about you</h3><p>Fill in a short form. It takes 1 minute.</p></div>
-  <div class="step"><h3>We call you</h3><p>A free 5-minute chat. Ask us anything you like.</p></div>
-  <div class="step"><h3>Send your health records</h3><p>A summary from your GP. We show you how to get it.</p></div>
-  <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records. Then you talk to him by video, from your home.</p></div>
-</div>"""
-
-RECORDS = """<table class="simple">
-  <tr><th>Where you live</th><th>Quickest way to get your GP summary</th></tr>
-  <tr><td><b>England</b></td><td>NHS App, then Your health, then GP health record</td></tr>
-  <tr><td><b>Wales</b></td><td>NHS Wales App, then your GP record summary</td></tr>
-  <tr><td><b>Scotland and Northern Ireland</b></td><td>Ask your GP reception for your Summary Care Record</td></tr>
-</table>"""
-
-CRISIS = """<div class="callout warn"><b>If you need help right now</b>, we are not an emergency service. Call 999 in an emergency. Call NHS 111 and choose option 2 for urgent mental health help. Samaritans are free, day or night, on 116 123.</div>"""
+CRISIS = """<div class="callout warn"><b>Need help right now?</b> We are not an emergency service. In an emergency, call 999. For urgent mental health help, call NHS 111 and choose option 2. Samaritans are free, day or night, on 116 123.</div>"""
 
 
 def condition_page(slug, name, what, usual, extra=""):
+    low = name if name in ("ADHD", "PTSD") else name.lower()
     return {
         "slug": slug,
         "title": "%s and medical cannabis | Cannabis Clinic Cardiff" % name,
-        "desc": "%s: what it is, the usual treatments in the UK, and when a specialist may consider a cannabis-based medicine. Plain answers from Cannabis Clinic Cardiff." % name,
+        "desc": "%s: what it is, how it is usually treated in the UK, and when a specialist doctor may look at medical cannabis. Plain answers from Cannabis Clinic Cardiff." % name,
         "eyebrow": "What we help with",
         "h1": "%s and medical cannabis" % name,
         "crumb": '<a href="conditions.html">What we help with</a> &rsaquo; %s' % name,
-        "lead": "What %s is, how it is usually treated in the UK, and when a specialist doctor may look at a cannabis-based medicine." % name.lower() if name != "ADHD" and name != "PTSD" else "What %s is, how it is usually treated in the UK, and when a specialist doctor may look at a cannabis-based medicine." % name,
+        "lead": "What %s is, how it is usually treated, and where medical cannabis fits." % low,
         "body": """
-<p class="answer"><b>The short answer:</b> a specialist doctor in the UK can prescribe a cannabis-based medicine for %s, but only when the usual treatments have not helped enough. It is not a first treatment, and the research is still limited. Dr Howells decides with you, after reading your records.</p>
+<p class="answer"><b>In short:</b> in the UK, a specialist doctor can prescribe medical cannabis for %s. But only if the usual treatments haven't helped enough. It is not the first thing doctors try. Dr Howells reads your records and decides with you.</p>
 %s
 <h2>What is %s?</h2>
 %s
 <h2>How is it usually treated?</h2>
 %s
 <h2>Where does medical cannabis fit?</h2>
-<p>Cannabis-based medicines are not licensed for %s in the UK. That means a specialist can only prescribe one when the licensed treatments have not worked well enough for you, or you could not take them.</p>
-<p>The research is still limited. There are small studies, but not yet the large trials doctors would like. That's why Dr Howells looks at each person on their own, and talks you through the possible benefits and risks before anything is decided.</p>
-<p>He may decide another option is better for you. If so, he will tell you.</p>
+<p>Medical cannabis is not an approved (licensed) medicine for %s in the UK. So a specialist can only prescribe it if the usual treatments haven't worked well enough, or you couldn't take them.</p>
+<p>There isn't much research yet. There are some small studies, but not the big ones doctors would like. So Dr Howells looks at each person on their own. He talks you through the good and bad points before anything is decided.</p>
+<p>He may decide something else is better for you. If so, he will tell you.</p>
 %s
 <h2>What happens if you come to us?</h2>
 <ol>
   <li>You have a free 5-minute chat with our team.</li>
-  <li>You send us a summary of your GP records. We help you get it.</li>
-  <li>Dr Howells reads your records, then talks to you by video.</li>
-  <li>If he prescribes, you choose the pharmacy. We stay with you for reviews about every 3 months.</li>
+  <li>You send us a summary from your GP. We help you get it.</li>
+  <li>Dr Howells reads it, then talks to you by video.</li>
+  <li>If he prescribes, you pick the pharmacy. We check in with you about every 3 months.</li>
 </ol>
 <p>See <a href="eligibility.html">who we can see</a> and <a href="prices.html">our fees</a>.</p>
 %s
-<div class="reviewed">Written for people thinking about treatment. It is general information, not medical advice. Reviewed by Dr Dave Howells, Consultant Psychiatrist. %s</div>
-""" % (name if name in ("ADHD", "PTSD") else name.lower(), ph("Draft for Dr Howells to review"), name if name in ("ADHD", "PTSD") else name.lower(), what, usual, name if name in ("ADHD", "PTSD") else name.lower(), extra, CRISIS, ph("Review date to add")),
+<div class="reviewed">This is general information, not medical advice. Checked by Dr Dave Howells, Consultant Psychiatrist. %s</div>
+""" % (low, ph("Draft for Dr Howells to review"), low, what, usual, low, extra, CRISIS, ph("Review date to add")),
     }
 
 
@@ -106,76 +70,76 @@ PAGES = [
     # ------------------------------------------------------------ prices
     {"slug": "prices",
      "title": "Fees | Cannabis Clinic Cardiff",
-     "desc": "Our fees, in plain words. Free 5-minute chat, £250 first consultation with a full refund if you are not prescribed, then £33.33 a month for reviews and repeat prescriptions.",
+     "desc": "Our fees in plain words. Free 5-minute chat. £250 for your first appointment, all back if you are not prescribed. Then £33.33 a month for check-ins and repeat prescriptions.",
      "eyebrow": "Fees", "h1": "Our fees, with no surprises",
-     "lead": "The first chat is free. You only pay when you book to see the doctor. Your medicine is paid for separately, at the pharmacy you choose.",
-     "ticks": ["Free 5-minute chat", "Full refund if not prescribed", "Repeat prescriptions included", "You choose your pharmacy"],
+     "lead": "The first chat is free. You only pay when you book to see the doctor. You pay for your medicine separately, at a pharmacy you choose.",
+     "ticks": ["Free 5-minute chat", "All your money back if not prescribed", "Repeat prescriptions included", "You choose your pharmacy"],
      "body": """
 %s
 <div class="price-cards">
-  <div class="fee"><span class="tag">Start here</span><h3>Chat and eligibility check</h3><div class="amt">Free</div><p>A 5-minute call with our team. We check if we can help and explain every step.</p></div>
-  <div class="fee main"><h3>First consultation</h3><div class="amt">£250 <small style="color:#CFE3DA">one-off</small></div><p>A full video appointment with Dr Howells, a consultant psychiatrist. If he does not prescribe, you get the £250 back in full.</p></div>
-  <div class="fee"><h3>Monthly plan</h3><div class="amt">£33.33 <small>a month</small></div><p>Covers your ongoing care:</p><ul><li>A 30-minute review with Dr Howells, about every 3 months</li><li>Your repeat prescriptions each month</li><li>Letters to your GP</li><li>Help from our team whenever you need it</li></ul></div>
-  <div class="fee"><h3>Grow Access Project</h3><div class="amt" style="font-size:28px">Lower-cost medicine</div><p>If you get certain benefits, are a UK veteran, a student or have a Blue Light Card, you may get discounted medicine. <a href="growaccessproject.html">See who can join</a>.</p></div>
+  <div class="fee"><span class="tag">Start here</span><h3>Free chat</h3><div class="amt">Free</div><p>A 5-minute call with our team. We check if we can help and explain each step.</p></div>
+  <div class="fee main"><h3>First appointment</h3><div class="amt">£250 <small style="color:#CFE3DA">one-off</small></div><p>A full video appointment with Dr Howells, a senior doctor for mental health. If he doesn't prescribe, you get all £250 back.</p></div>
+  <div class="fee"><h3>Monthly plan</h3><div class="amt">£33.33 <small>a month</small></div><p>This covers your care after that:</p><ul><li>A 30-minute check-in with Dr Howells, about every 3 months</li><li>Your repeat prescriptions each month</li><li>Letters to your GP</li><li>Help from our team when you need it</li></ul></div>
+  <div class="fee"><h3>Grow Access Project</h3><div class="amt" style="font-size:28px">Cheaper medicine</div><p>If you get certain benefits, are a UK veteran, a student or have a Blue Light Card, your medicine may cost less. <a href="growaccessproject.html">See who can join</a>.</p></div>
 </div>
 
 <h2>What about the medicine?</h2>
-<p>Your medicine is paid for separately, at the pharmacy. It is not part of our fees.</p>
-<p>We don't own a pharmacy, and we don't make money from your medicine. You choose which UK pharmacy we send your prescription to. That means you can compare prices and service, and change pharmacy whenever you like.</p>
-<p>How much your medicine costs depends on what is prescribed and which pharmacy you use. We talk you through it on the chat.</p>
+<p>Your medicine is not part of our fees. You pay for it at the pharmacy.</p>
+<p>We don't own a pharmacy. We don't make money from your medicine. You pick the UK pharmacy we send your prescription to. So you can compare prices, and switch whenever you like.</p>
+<p>The price depends on what you are prescribed and which pharmacy you use. We explain it on the chat.</p>
 
 <h2>When do I pay?</h2>
-<p>Nothing is paid for the chat. You pay the £250 when you book your first consultation. The monthly plan starts after your first consultation, if Dr Howells prescribes.</p>
+<p>The chat is free. You pay £250 when you book your first appointment with the doctor. The monthly plan starts after that, but only if Dr Howells prescribes.</p>
 
 <h2>Why do we cost a bit more than some clinics?</h2>
 <ul>
-  <li>You see the same specialist each time, not a different doctor.</li>
+  <li>You see the same doctor every time.</li>
   <li>You can use any pharmacy you like.</li>
-  <li>Your consultation is thorough. Dr Howells goes through your options and makes a plan around you.</li>
-  <li>Everything is in your own patient portal: prescriptions, documents and history.</li>
+  <li>Your appointment isn't rushed. Dr Howells goes through your options and makes a plan with you.</li>
+  <li>Everything is in your own online account: prescriptions, letters and history.</li>
 </ul>
 <p style="margin-top:18px">%s</p>
-""" % ('<p class="answer"><b>In short:</b> free chat, then £250 for your first consultation (refunded in full if you are not prescribed), then £33.33 a month for reviews and repeat prescriptions. Medicine is paid separately, at the pharmacy you choose.</p>',
+""" % ('<p class="answer"><b>In short:</b> the chat is free. Your first appointment is £250, and you get it all back if you are not prescribed. Then it is £33.33 a month for check-ins and repeat prescriptions. You pay for medicine at the pharmacy you choose.</p>',
        ph("Fees, refund wording and when the monthly plan starts: Sam to confirm"))},
 
     # ------------------------------------------------------------ how it works
     {"slug": "how-it-works",
      "title": "How it works | Cannabis Clinic Cardiff",
-     "desc": "Four simple steps, all online: tell us about you, a free 5-minute chat, send your GP records, then see Dr Howells by video. Then reviews about every 3 months.",
+     "desc": "Four simple steps, all online: tell us about you, a free 5-minute chat, send your GP records, then see Dr Howells by video. Then a check-in about every 3 months.",
      "eyebrow": "How it works", "h1": "Four simple steps, all online",
-     "lead": "Our team helps you at every step. If you get stuck, we call you and talk you through it.",
+     "lead": "Our team helps you at every step. If you get stuck, we call you and help.",
      "full": True,
      "body": """
 <section class="steps"><div class="wrap">
   <div class="step-grid">
     <div class="step"><h3>Tell us about you</h3><p>Leave your name and number. It takes 1 minute. No GP referral needed.</p></div>
     <div class="step"><h3>We call you</h3><p>A free 5-minute chat. We answer your questions and tell you honestly if we can help.</p></div>
-    <div class="step"><h3>Send your GP records</h3><p>A summary from your GP. Most people get it from the NHS App in five minutes.</p></div>
-    <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records, then talks to you by video, from your home.</p></div>
+    <div class="step"><h3>Send your GP records</h3><p>A summary from your GP. Most people get it from the NHS App in 5 minutes.</p></div>
+    <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records. Then he talks to you by video, from your home.</p></div>
   </div>
   <div class="center"><a class="btn btn-leaf" href="contact.html">Start with step 1</a></div>
 </div></section>
 
 <section class="records" id="records"><div class="wrap grid">
   <div>
-    <div class="eyebrow" style="color:var(--leaf-2)">Step 3 help</div>
+    <div class="eyebrow" style="color:var(--leaf-2)">Help with step 3</div>
     <h2>Stuck on your records? We'll help.</h2>
-    <p>This is where most people get stuck. Here's the quickest way. Or call us and we'll do it with you.</p>
+    <p>Most people get stuck here. Here is the quickest way. Or call us and we'll do it with you.</p>
   </div>
   <div class="rec-list">
     <div class="rec"><b>England</b><span>NHS App, then Your health, then GP health record</span></div>
     <div class="rec"><b>Wales</b><span>NHS Wales App, then your GP record summary</span></div>
-    <div class="rec"><b>Scotland and Northern Ireland</b><span>Ask your GP reception for your Summary Care Record</span></div>
+    <div class="rec"><b>Scotland and Northern Ireland</b><span>Ask your GP surgery for your Summary Care Record</span></div>
   </div>
 </div></section>
 
 <section class="fees"><div class="wrap">
-  <div class="head"><div class="eyebrow">After your first appointment</div><h2>We stay with you</h2><p>If Dr Howells prescribes, here's what happens next. If he doesn't, your £250 is refunded in full.</p></div>
+  <div class="head"><div class="eyebrow">After your first appointment</div><h2>We stay with you</h2><p>If Dr Howells prescribes, here is what happens next. If he doesn't, you get all £250 back.</p></div>
   <div class="fee-grid">
-    <div class="fee main"><h3>You choose the pharmacy</h3><p>We send your prescription to any UK pharmacy you pick.</p></div>
-    <div class="fee"><h3>Monthly repeats</h3><p>Repeat prescriptions every month, at no extra charge.</p></div>
-    <div class="fee"><h3>Reviews every 3 months</h3><p>A video check-in with Dr Howells, the same doctor each time.</p></div>
-    <div class="fee"><h3>Your own portal</h3><p>Prescriptions, documents and history in one place.</p></div>
+    <div class="fee main"><h3>You pick the pharmacy</h3><p>We send your prescription to any UK pharmacy you choose.</p></div>
+    <div class="fee"><h3>Monthly repeats</h3><p>Repeat prescriptions every month. No extra charge.</p></div>
+    <div class="fee"><h3>Check-ins every 3 months</h3><p>A video call with Dr Howells. The same doctor each time.</p></div>
+    <div class="fee"><h3>Your own online account</h3><p>Prescriptions, letters and history in one place.</p></div>
   </div>
   <p style="margin-top:24px;font-size:17px"><a href="prices.html" style="font-weight:800;color:var(--forest)">See our fees</a> &nbsp;·&nbsp; <a href="eligibility.html" style="font-weight:800;color:var(--forest)">Who we can see</a></p>
 </div></section>
@@ -184,17 +148,17 @@ PAGES = [
     # ------------------------------------------------------------ eligibility
     {"slug": "eligibility",
      "title": "Who we can see | Cannabis Clinic Cardiff",
-     "desc": "Who can be seen at Cannabis Clinic Cardiff: adults in the UK with a diagnosed mental health or neurodivergent condition who have tried other treatments. Free eligibility chat.",
+     "desc": "Who we can see: adults in the UK with a diagnosed mental health condition, or a condition like ADHD or autism, who have tried other treatment. Free 5-minute chat.",
      "eyebrow": "Who we can see", "h1": "Can I be seen here?",
-     "lead": "Most people find out on the free 5-minute chat. Here's what we look for, so you know before you call.",
+     "lead": "Most people find out on the free 5-minute chat. Here is what we look for, so you know before you call.",
      "full": True,
      "body": """
 <section class="fees"><div class="wrap">
   <div class="head"><div class="eyebrow">What we look for</div><h2>Four things</h2></div>
   <div class="fee-grid">
-    <div class="fee"><h3>18 or over</h3><p>And living anywhere in the UK.</p></div>
-    <div class="fee"><h3>A diagnosis</h3><p>From a doctor, for a condition like anxiety, ADHD or PTSD. <a href="conditions.html">See the list</a>.</p></div>
-    <div class="fee"><h3>Tried other treatment</h3><p>Such as talking therapy or licensed medicines, and they haven't helped enough.</p></div>
+    <div class="fee"><h3>18 or over</h3><p>And you live in the UK.</p></div>
+    <div class="fee"><h3>A diagnosis</h3><p>A doctor has told you that you have a condition like anxiety, ADHD or PTSD. <a href="conditions.html">See the list</a>.</p></div>
+    <div class="fee"><h3>Tried other treatment</h3><p>Like talking therapy or other medicines, and they haven't helped enough.</p></div>
     <div class="fee"><h3>Your GP records</h3><p>A summary from your GP. <a href="how-it-works.html#records">We show you how</a>.</p></div>
   </div>
   <p style="margin-top:24px;font-size:17px"><b>You don't need a GP referral.</b> You can come straight to us.</p>
@@ -202,10 +166,10 @@ PAGES = [
 
 <section><div class="wrap" style="max-width:820px">
   <h2>When we may not be able to help</h2>
-  <p style="margin-top:12px;color:var(--muted)">If you've had psychosis, schizophrenia, or bipolar disorder with psychosis or mania, or a stroke or heart attack in the last 3 months, tell us on the chat. Dr Howells will look at it himself.</p>
+  <p style="margin-top:12px;color:var(--muted)">Tell us on the chat if you have ever had psychosis or schizophrenia. Or bipolar disorder with psychosis or mania. Or a stroke or heart attack in the last 3 months. Dr Howells will look at it himself.</p>
   <p style="margin-top:10px">%s</p>
   <h2 style="margin-top:40px">Will I definitely get a prescription?</h2>
-  <p style="margin-top:12px;color:var(--muted)">No. Dr Howells decides after reading your records and talking to you. If he doesn't prescribe, your £250 is refunded in full.</p>
+  <p style="margin-top:12px;color:var(--muted)">No. Dr Howells decides after reading your records and talking to you. If he doesn't prescribe, you get all £250 back.</p>
   %s
 </div></section>
 """ % (ph("Wording: Dr Howells to confirm"), CRISIS)},
@@ -213,11 +177,11 @@ PAGES = [
     # ------------------------------------------------------------ conditions hub
     {"slug": "conditions",
      "title": "What we help with | Cannabis Clinic Cardiff",
-     "desc": "Cannabis Clinic Cardiff sees adults with mental health and neurodivergent conditions, including anxiety, depression, PTSD, ADHD, autism and sleep problems.",
+     "desc": "Cannabis Clinic Cardiff sees adults with mental health conditions and conditions like ADHD and autism, including anxiety, depression, PTSD and sleep problems.",
      "eyebrow": "What we help with", "h1": "Who is this clinic for?",
-     "lead": "We see adults with mental health and neurodivergent conditions, when the usual treatments haven't helped enough.",
+     "lead": "Adults with mental health conditions, or conditions like ADHD and autism, when the usual treatments haven't helped enough.",
      "body": """
-<p class="answer"><b>In short:</b> Dr Howells is a consultant psychiatrist. He sees adults with a diagnosed mental health or neurodivergent condition who have already tried other treatments. We are not a pain clinic.</p>
+<p class="answer"><b>In short:</b> Dr Howells is a senior doctor for mental health (a consultant psychiatrist). He sees adults who have been diagnosed with a mental health condition, or a condition like ADHD or autism, and have tried other treatment. We are not a pain clinic.</p>
 <h2>Conditions Dr Howells sees</h2>
 <ul class="cond-list">
   <li><a href="adhd.html">ADHD</a><span>Read more →</span></li>
@@ -230,49 +194,49 @@ PAGES = [
   <li>Tourette's syndrome</li>
   <li>Eating disorders</li>
   <li>Personality disorders</li>
-  <li>Substance misuse</li>
-  <li>Dementia and related conditions</li>
-  <li>Other mental health conditions that haven't responded to treatment</li>
+  <li>Problems with drugs or alcohol</li>
+  <li>Dementia</li>
+  <li>Other mental health conditions where treatment hasn't helped</li>
 </ul>
 <p>%s</p>
-<p>Being on this list doesn't mean you will be prescribed. Dr Howells decides with you, after reading your records.</p>
+<p>Being on this list doesn't mean you will get a prescription. Dr Howells decides with you, after reading your records.</p>
 <h2>Not sure if your condition fits?</h2>
-<p>Ask us. The chat is free, and we will tell you honestly if we can help or not.</p>
-""" % ph("List from Dr Howells, 26 Oct. To confirm before launch, and whether substance misuse and dementia stay")},
+<p>Ask us. The chat is free. We will tell you honestly if we can help or not.</p>
+""" % ph("List from Dr Howells, 26 Oct. To confirm before launch, and whether drugs or alcohol and dementia stay")},
 
     condition_page("adhd", "ADHD",
-        "<p>ADHD stands for attention deficit hyperactivity disorder. People with ADHD can find it hard to focus, stay organised or sit still. They may act quickly without thinking. Many adults are only diagnosed later in life.</p>",
-        "<p>In the UK, ADHD is usually treated with support and advice, talking therapy, and licensed medicines. These include stimulant medicines such as methylphenidate and lisdexamfetamine, and other medicines such as atomoxetine. Treatment is planned with an ADHD specialist, following NICE guidance.</p>"),
+        "<p>ADHD stands for attention deficit hyperactivity disorder. People with ADHD can find it hard to focus, stay organised or sit still. They may act before they think. Many adults only find out they have it later in life.</p>",
+        "<p>In the UK, ADHD is usually treated with advice and support, talking therapy and medicines. The medicines include methylphenidate, lisdexamfetamine and atomoxetine. An ADHD specialist plans the treatment, using the NHS rules (called NICE guidance).</p>"),
     condition_page("anxiety", "Anxiety",
-        "<p>Everyone feels worried sometimes. With an anxiety disorder, the worry is strong, lasts a long time and gets in the way of everyday life. It can affect sleep, work and relationships. It can also cause physical feelings, like a racing heart.</p>",
-        "<p>In the UK, anxiety is usually treated first with talking therapies, such as cognitive behavioural therapy (CBT), and self-help. Medicines such as SSRIs (a type of antidepressant) are also often used. Your GP can refer you to NHS talking therapies.</p>"),
+        "<p>Everyone worries sometimes. With an anxiety disorder, the worry is strong and doesn't go away. It gets in the way of daily life, like sleep, work and friendships. It can also make your body feel things, like a racing heart.</p>",
+        "<p>In the UK, the first treatment is usually talking therapy, such as CBT (cognitive behavioural therapy), and self-help. Doctors also often use medicines, such as SSRIs. These are a type of antidepressant. Your GP can send you to NHS talking therapies.</p>"),
     condition_page("ptsd", "PTSD",
-        "<p>PTSD (post-traumatic stress disorder) can happen after something very frightening or distressing. People may relive what happened, have nightmares, feel on edge, or avoid things that remind them of it. Complex PTSD can follow trauma that went on for a long time.</p>",
-        "<p>In the UK, PTSD is usually treated first with trauma-focused talking therapies, such as trauma-focused CBT or EMDR. Some people are also offered medicines, such as certain antidepressants.</p>"),
+        "<p>PTSD stands for post-traumatic stress disorder. It can start after something very scary or upsetting happens. People may relive it, have nightmares, feel on edge, or stay away from things that remind them of it. Complex PTSD can follow something hard that went on for a long time.</p>",
+        "<p>In the UK, the first treatment is usually talking therapy that focuses on what happened. Examples are trauma-focused CBT and EMDR. Some people are also offered medicines, such as some antidepressants.</p>"),
 
     # ------------------------------------------------------------ about
     {"slug": "about-us",
      "title": "About us | Cannabis Clinic Cardiff",
-     "desc": "Cannabis Clinic Cardiff is a small, award-winning medical cannabis clinic in Barry, South Wales, founded in 2021 by Dr Dave Howells and Sam Ashton. Registered with HIW.",
+     "desc": "Cannabis Clinic Cardiff is a small, award-winning medical cannabis clinic in Barry, South Wales, started in 2021 by Dr Dave Howells and Sam Ashton. Registered with HIW.",
      "eyebrow": "About us", "h1": "A small clinic with a big heart",
-     "lead": "Founded in South Wales in 2021. Today we see patients all over the UK, by video, with the same personal care from your first call.",
+     "lead": "Started in South Wales in 2021. Now we see people all over the UK, by video. You get the same friendly care from your first call.",
      "body": """
 <img src="img/founders.jpg" alt="Dr Dave Howells and Sam Ashton, founders" style="border-radius:18px;margin-bottom:8px">
 <h2>Our story</h2>
-<p>Cannabis Clinic Cardiff was founded in 2021 by husband and wife Dr Dave Howells and Sam Ashton. They wanted it to be easier and kinder for people to get help from a specialist doctor, without feeling judged.</p>
-<p>We are a small team in Barry, South Wales. You speak to the same people each time, so you never have to start again from the beginning.</p>
+<p>Husband and wife Dr Dave Howells and Sam Ashton started Cannabis Clinic Cardiff in 2021. They wanted it to be easier and kinder to get help from a specialist doctor, without being judged.</p>
+<p>We are a small team in Barry, South Wales. You talk to the same people each time, so you never have to start again.</p>
 <h2>Our team</h2>
-<div class="profile"><img src="img/dave.jpg" alt="Dr Dave Howells"><div><h3 style="margin-top:0">Dr Dave Howells</h3><p class="muted">Consultant Psychiatrist and co-founder. Over 20 years in mental health. Doctor of the Year, Cannabis Industry Awards 2026.</p><p><a href="drdavehowells.html">More about Dave →</a></p></div></div>
+<div class="profile"><img src="img/dave.jpg" alt="Dr Dave Howells"><div><h3 style="margin-top:0">Dr Dave Howells</h3><p class="muted">A senior doctor for mental health (consultant psychiatrist) and co-founder. Over 20 years in mental health. Doctor of the Year, Cannabis Industry Awards 2026.</p><p><a href="drdavehowells.html">More about Dave →</a></p></div></div>
 <div class="profile"><img src="img/sam.jpg" alt="Sam Ashton"><div><h3 style="margin-top:0">Sam Ashton</h3><p class="muted">Chief Executive and co-founder. Best Customer Service, Cannabis Industry Awards 2026.</p><p><a href="samashton.html">More about Sam →</a></p></div></div>
-<div class="profile"><img src="img/celyn.jpg" alt="Celyn, Executive Assistant"><div><h3 style="margin-top:0">Celyn</h3><p class="muted">Executive Assistant.</p><p>Celyn is usually the first person you'll speak to, and guides you through every step.</p></div></div>
-<h2>Regulated and registered</h2>
+<div class="profile"><img src="img/celyn.jpg" alt="Celyn, Executive Assistant"><div><h3 style="margin-top:0">Celyn</h3><p class="muted">Executive Assistant.</p><p>Celyn is usually the first person you'll talk to. She helps you through each step.</p></div></div>
+<h2>Checked and registered</h2>
 <ul>
-  <li>Registered with Healthcare Inspectorate Wales (HIW), registration number HIW/00944.</li>
+  <li>We are registered with the health regulator in Wales, Healthcare Inspectorate Wales (HIW). Our number is HIW/00944.</li>
   <li>Cannabis Clinic Cardiff is a trading name of Canna Clinic Ltd, company number 13752555.</li>
-  <li>Registered office: The Nave, Romilly Quarter, Porthkerry Road, Barry CF62 7BA. This is not a clinic you can visit: all appointments are by video.</li>
+  <li>Registered office: The Nave, Romilly Quarter, Porthkerry Road, Barry CF62 7BA. You can't visit us here. All appointments are by video.</li>
 </ul>
 <h2>Part of the community</h2>
-<p>We live and work in South Wales. You'll find us at local events, talking to people about how medical cannabis care works.</p>
+<p>We live and work in South Wales. You'll see us at local events, talking about how medical cannabis care works.</p>
 <img src="img/community-team.jpg" alt="The Cannabis Clinic Cardiff team at a community event" style="border-radius:18px;margin-top:16px">
 """},
 
@@ -281,16 +245,16 @@ PAGES = [
      "title": "Dr Dave Howells, Consultant Psychiatrist | Cannabis Clinic Cardiff",
      "desc": "Dr Dave Howells MBBCh PgDip MSc MRCPsych is a consultant psychiatrist with over 20 years in mental health, co-founder of Cannabis Clinic Cardiff and Doctor of the Year 2026.",
      "eyebrow": "Our team", "h1": "Dr Dave Howells", "crumb": '<a href="about-us.html">About us</a> &rsaquo; Dr Dave Howells',
-     "lead": "Consultant Psychiatrist and co-founder. The doctor you see, every time.",
+     "lead": "A senior doctor for mental health (consultant psychiatrist) and co-founder. He is the doctor you see, every time.",
      "body": """
-<div class="profile"><img src="img/dave.jpg" alt="Dr Dave Howells"><div><p class="answer" style="margin:0"><b>MBBCh, PgDip, MSc, MRCPsych.</b> Over 20 years in mental health. Doctor of the Year at the Cannabis Industry Awards 2026.</p></div></div>
+<div class="profile"><img src="img/dave.jpg" alt="Dr Dave Howells"><div><p class="answer" style="margin:0"><b>MBBCh, PgDip, MSc, MRCPsych.</b> These are his medical qualifications. Over 20 years in mental health. Doctor of the Year, Cannabis Industry Awards 2026.</p></div></div>
 <h2>About Dave</h2>
-<p>Dave qualified as a doctor in Cardiff in 2001. He has worked in mental health for over 20 years, and has specialised in old age psychiatry since 2007. He has worked as a consultant psychiatrist in the NHS.</p>
-<p>He is also a Second Opinion Appointed Doctor (SOAD) for Healthcare Inspectorate Wales.</p>
-<p>Dave co-founded Cannabis Clinic Cardiff in 2021. He reads every patient's records himself, and he is the doctor you talk to at your first appointment and your reviews.</p>
-<h2>Training in cannabis-based medicines</h2>
-<p>Dave has had extensive training in cannabis-based medicines, including with Dr Ethan Russo, and holds the MD Certificate of Advanced Cannabis Pharmacology and Therapeutics.</p>
-<h2>Memberships</h2>
+<p>Dave became a doctor in Cardiff in 2001. He has worked in mental health for over 20 years. Since 2007 he has focused on mental health in older people. He has worked as a consultant psychiatrist in the NHS.</p>
+<p>He also gives second opinions for Healthcare Inspectorate Wales. This role is called a Second Opinion Appointed Doctor (SOAD).</p>
+<p>Dave started Cannabis Clinic Cardiff with Sam in 2021. He reads every patient's records himself. He is the doctor you talk to at your first appointment and at every check-in.</p>
+<h2>Training in medical cannabis</h2>
+<p>Dave has done a lot of training in medical cannabis, including with Dr Ethan Russo, a well-known expert. He holds the MD Certificate of Advanced Cannabis Pharmacology and Therapeutics.</p>
+<h2>Groups he belongs to</h2>
 <ul>
   <li>Royal College of Psychiatrists</li>
   <li>UK Medical Cannabis Clinicians Society</li>
@@ -308,34 +272,34 @@ PAGES = [
      "eyebrow": "Our team", "h1": "Sam Ashton", "crumb": '<a href="about-us.html">About us</a> &rsaquo; Sam Ashton',
      "lead": "Chief Executive and co-founder. Sam started the clinic to make this kind of care kinder and easier to get.",
      "body": """
-<div class="profile"><img src="img/sam.jpg" alt="Sam Ashton"><div><p class="answer" style="margin:0"><b>Chief Executive and co-founder.</b> Best Customer Service at the Cannabis Industry Awards 2026.</p></div></div>
+<div class="profile"><img src="img/sam.jpg" alt="Sam Ashton"><div><p class="answer" style="margin:0"><b>Chief Executive and co-founder.</b> Best Customer Service, Cannabis Industry Awards 2026.</p></div></div>
 <h2>About Sam</h2>
-<p>Sam co-founded Cannabis Clinic Cardiff in 2021 with her husband, Dr Dave Howells. She knows what it is like to be a patient, and she wanted people to be able to get specialist advice without feeling judged.</p>
-<p>Before the clinic, Sam spent many years in hospitality and tourism, running teams and looking after customers. She brings that same care to every patient.</p>
-<p>Sam speaks regularly at industry events and conferences, and campaigns for fair access for patients.</p>
+<p>Sam started Cannabis Clinic Cardiff in 2021 with her husband, Dr Dave Howells. She knows what it is like to be a patient. She wanted people to get specialist advice without being judged.</p>
+<p>Before the clinic, Sam spent many years in hospitality and tourism. She ran teams and looked after customers. She brings that same care to every patient.</p>
+<p>Sam often speaks at events. She also campaigns for fairer access for patients.</p>
 <p style="margin-top:18px">%s</p>
 """ % ph("Sam to check this wording")},
 
     # ------------------------------------------------------------ GAP
     {"slug": "growaccessproject",
      "title": "Grow Access Project | Cannabis Clinic Cardiff",
-     "desc": "The Grow Access Project offers discounted medicine to eligible patients, including people on means-tested benefits or PIP, UK veterans, students and Blue Light Card holders.",
+     "desc": "The Grow Access Project offers cheaper medicine to some patients, including people on means-tested benefits or PIP, UK veterans, students and Blue Light Card holders.",
      "eyebrow": "Fees", "h1": "Grow Access Project", "crumb": '<a href="prices.html">Fees</a> &rsaquo; Grow Access Project',
-     "lead": "Lower-cost medicine for people who need it most.",
+     "lead": "Cheaper medicine for people who need it most.",
      "body": """
-<p class="answer"><b>In short:</b> if you are on certain benefits, a UK veteran, a student or have a Blue Light Card, you may be able to get discounted medicine through the Grow Access Project.</p>
+<p class="answer"><b>In short:</b> you may get cheaper medicine through the Grow Access Project if you get certain benefits, are a UK veteran, a student or have a Blue Light Card.</p>
 <h2>Who can join?</h2>
 <ul>
-  <li>People getting means-tested benefits or PIP</li>
+  <li>People on means-tested benefits (benefits based on your income) or PIP</li>
   <li>UK veterans</li>
   <li>Blue Light Card holders</li>
   <li>University students</li>
 </ul>
-<p>You'll need proof, such as a benefits letter or your card.</p>
+<p>You'll need proof, like a benefits letter or your card.</p>
 <h2>How does it work?</h2>
-<p>The Grow Access Project is run by Grow Group. Eligible patients can get a range of medicines at a discount, when they use Pharmacy Space as their pharmacy.</p>
-<p>It's your choice. You can still use any pharmacy you like. The discount only applies at Pharmacy Space.</p>
-<p>Our fees for consultations and reviews stay the same. See <a href="prices.html">our fees</a>.</p>
+<p>The Grow Access Project is run by a company called Grow Group. If you can join, you get some medicines for less when you use Pharmacy Space as your pharmacy.</p>
+<p>It's up to you. You can still use any pharmacy. But the discount only works at Pharmacy Space.</p>
+<p>Our own fees stay the same. See <a href="prices.html">our fees</a>.</p>
 <p>Find out more on the <a href="https://www.growgroupplc.com" rel="noopener">Grow Group website</a>. %s</p>
 """ % ph("Check the link and current scheme details")},
 
@@ -347,28 +311,28 @@ PAGES = [
      "lead": "Can't see your question? Ask us on the free 5-minute chat.",
      "body": """
 <h2>Getting started</h2>
-<details open><summary>Is medical cannabis legal in the UK?</summary><p>Yes. Since November 2018, specialist doctors in the UK can prescribe cannabis-based medicines when they think it is right for a patient. <a href="legal-safety.html">More on the law</a>.</p></details>
-<details><summary>Do I need a referral from my GP?</summary><p>No. You can come straight to us. We do need a summary of your GP records, and we help you get it.</p></details>
-<details><summary>Can I get it on the NHS?</summary><p>For mental health conditions, it is very rarely prescribed on the NHS. Most people who are prescribed it go to a private clinic like ours.</p></details>
+<details open><summary>Is medical cannabis legal in the UK?</summary><p>Yes. Since November 2018, specialist doctors in the UK can prescribe it, when they think it is right for you. <a href="legal-safety.html">More on the law</a>.</p></details>
+<details><summary>Do I need a referral from my GP?</summary><p>No. You can come straight to us. We do need a summary of your GP records. We help you get it.</p></details>
+<details><summary>Can I get it on the NHS?</summary><p>For mental health, the NHS very rarely prescribes it. Most people who get it go to a private clinic like ours.</p></details>
 <details><summary>Do I have to travel to Barry?</summary><p>No. You see the doctor by video, wherever you are in the UK. There is no clinic to visit.</p></details>
 <details><summary>What happens on the free chat?</summary><p>A 5-minute phone call with our team. We answer your questions and explain the steps. No pressure, and nothing to pay.</p></details>
-<details><summary>What records do I need?</summary><p>A summary of your GP records. In England you can get it from the NHS App, in Wales from the NHS Wales App. <a href="how-it-works.html">See how</a>.</p></details>
-<details><summary>How long does it take?</summary><p>Most of the time depends on how quickly your records arrive. Once we have them, we book your appointment with Dr Howells. %s</p></details>
+<details><summary>What records do I need?</summary><p>A summary of your GP records. In England, you can get it from the NHS App. In Wales, from the NHS Wales App. <a href="how-it-works.html">See how</a>.</p></details>
+<details><summary>How long does it take?</summary><p>It mostly depends on how fast your records come in. Once we have them, we book you in with Dr Howells. %s</p></details>
 
 <h2>Cost</h2>
-<details><summary>How much does it cost?</summary><p>The chat is free. Your first consultation is £250, refunded in full if you are not prescribed. Then it's £33.33 a month for reviews and repeat prescriptions. <a href="prices.html">See our fees</a>.</p></details>
-<details><summary>Is the medicine included?</summary><p>No. You pay for your medicine at the pharmacy. You choose the pharmacy, so you can compare prices.</p></details>
-<details><summary>Is there help with costs?</summary><p>If you are on certain benefits, a UK veteran, a student or have a Blue Light Card, the <a href="growaccessproject.html">Grow Access Project</a> may help.</p></details>
+<details><summary>How much does it cost?</summary><p>The chat is free. Your first appointment is £250, and you get it all back if you are not prescribed. Then it is £33.33 a month for check-ins and repeat prescriptions. <a href="prices.html">See our fees</a>.</p></details>
+<details><summary>Is the medicine included?</summary><p>No. You pay for your medicine at the pharmacy. You pick the pharmacy, so you can compare prices.</p></details>
+<details><summary>Is there help with costs?</summary><p>If you get certain benefits, are a UK veteran, a student or have a Blue Light Card, the <a href="growaccessproject.html">Grow Access Project</a> may help.</p></details>
 
 <h2>Your appointment</h2>
-<details><summary>Will I definitely get a prescription?</summary><p>No. The doctor decides after reading your records and talking to you. Sometimes another treatment is a better choice, and he will tell you if so.</p></details>
-<details><summary>Will I see the same doctor each time?</summary><p>Yes. You see Dr Howells at your first appointment and at your reviews.</p></details>
-<details><summary>Which pharmacy will my prescription go to?</summary><p>The one you choose. We don't own a pharmacy and we don't make money from your medicine. You can change pharmacy whenever you like.</p></details>
+<details><summary>Will I definitely get a prescription?</summary><p>No. The doctor decides after reading your records and talking to you. Sometimes something else is a better choice. If so, he will tell you.</p></details>
+<details><summary>Will I see the same doctor each time?</summary><p>Yes. You see Dr Howells at your first appointment and at every check-in.</p></details>
+<details><summary>Which pharmacy will my prescription go to?</summary><p>The one you choose. We don't own a pharmacy. We don't make money from your medicine. You can switch pharmacy whenever you like.</p></details>
 
 <h2>Everyday life</h2>
-<details><summary>Can I drive?</summary><p>It depends on your medicine. THC can affect your driving, and there is a legal limit. Talk to Dr Howells before you drive. <a href="legal-safety.html">More on driving</a>.</p></details>
-<details><summary>What about drug tests at work?</summary><p>A test may pick up cannabis. Tell your employer about your prescription before a test, and talk to us if you are worried.</p></details>
-<details><summary>Can I take it abroad?</summary><p>Laws are very different in other countries. We advise not taking it abroad unless you really need to, and only after checking the law everywhere you'll travel through.</p></details>
+<details><summary>Can I drive?</summary><p>It depends on your medicine. THC (one of the natural substances in cannabis) can affect your driving, and there is a legal limit. Talk to Dr Howells before you drive. <a href="legal-safety.html">More on driving</a>.</p></details>
+<details><summary>What about drug tests at work?</summary><p>A drug test may pick up cannabis. Tell your employer about your prescription before the test. Talk to us if you are worried.</p></details>
+<details><summary>Can I take it abroad?</summary><p>Laws are very different in other countries. We'd say don't take it abroad unless you really have to. And first check the law in every country you will go through.</p></details>
 """ % ph("Typical time from enquiry to appointment: clinic to confirm")},
 
     # ------------------------------------------------------------ contact
@@ -385,7 +349,7 @@ PAGES = [
       <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Check if we can help you</div>
       <div class="eyebrow" style="color:var(--leaf-2)">Start here</div>
       <h1 style="font-size:clamp(34px,5vw,52px)">Check if we can help you</h1>
-      <p class="lead">Leave your name and number. A real person from our team gets back to you for a free 5-minute chat. No pressure, and nothing to pay.</p>
+      <p class="lead">Leave your name and number. A real person from our team will get back to you for a free 5-minute chat. No pressure, and nothing to pay.</p>
       {{CONTACT_BUTTONS}}
       <ul class="ticks" style="margin-top:22px"><li>Free, no pressure</li><li>No GP referral needed</li><li>See the doctor by video</li><li>You choose your pharmacy</li></ul>
     </div>
@@ -396,58 +360,58 @@ PAGES = [
   </div>
 </section>
 <section class="page-body"><div class="wrap">
-  <div class="callout"><b>We are a video clinic.</b> There is no clinic to visit. You see Dr Howells by video, wherever you are in the UK. Our registered office is in Barry, South Wales.</div>
+  <div class="callout"><b>We are a video clinic.</b> There is no clinic to visit. You see Dr Howells by video, wherever you are in the UK. Our office is in Barry, South Wales.</div>
   <p style="margin-top:18px">Healthcare professional? See <a href="referrals.html" style="font-weight:800;color:var(--forest)">how to refer a patient</a>.</p>
   %s
 </div></section>
-""" % ("Lines are open Monday to Friday, 9am to 5pm.", CRISIS)},
+""" % ("Our phones are open Monday to Friday, 9am to 5pm.", CRISIS)},
 
     # ------------------------------------------------------------ referrals
     {"slug": "referrals",
      "title": "Referrals for healthcare professionals | Cannabis Clinic Cardiff",
      "desc": "How patients and healthcare professionals can refer to Cannabis Clinic Cardiff for a specialist mental health assessment for cannabis-based medicinal products.",
      "eyebrow": "Referrals", "h1": "Referring a patient",
-     "lead": "Patients can refer themselves. Healthcare professionals are welcome to refer, or to talk to us first.",
+     "lead": "Patients can come to us themselves. Healthcare professionals can refer, or call us first.",
      "body": """
-<p class="answer"><b>In short:</b> patients don't need a referral. Professionals can refer through our contact form, by email or by phone. Please include the diagnosis, treatments tried and relevant history.</p>
+<p class="answer"><b>In short:</b> patients don't need a referral. Professionals can refer by our form, email or phone. Please tell us the diagnosis, the treatments tried and the relevant history.</p>
 <h2>Patients</h2>
-<p>You can come straight to us. <a href="contact.html">Leave your details</a>, email <a href="mailto:info@cannabiscliniccardiff.co.uk">info@cannabiscliniccardiff.co.uk</a> or call <a href="%s">%s</a>. We'll talk you through the process and check if we can help.</p>
+<p>You can come straight to us. <a href="contact.html">Leave your details</a>, email <a href="mailto:info@cannabiscliniccardiff.co.uk">info@cannabiscliniccardiff.co.uk</a> or call <a href="%s">%s</a>. We'll explain how it works and check if we can help.</p>
 <h2>Healthcare professionals</h2>
-<p>If you have clinical responsibility for a patient with a mental health condition, you are welcome to call us first to talk about whether an assessment may be suitable.</p>
+<p>Do you look after a patient with a mental health condition? You are welcome to call us first, to talk about whether an assessment could suit them.</p>
 <h3>What to include in a referral</h3>
 <ul>
-  <li>The primary mental health diagnosis</li>
-  <li>Treatments and therapies already tried</li>
-  <li>Past medical, psychiatric and medication history, including sensitivities, and any illicit or over-the-counter drug use</li>
+  <li>Their main mental health diagnosis</li>
+  <li>The treatments and therapies they have tried</li>
+  <li>Their medical, mental health and medicine history. Include any reactions to medicines, and any illegal drug or shop-bought medicine use.</li>
 </ul>
-<p>Meeting the criteria for an assessment does not guarantee a prescription for a cannabis-based medicinal product.</p>
+<p>Meeting the criteria for an assessment doesn't guarantee a prescription for a cannabis-based medicine.</p>
 """ % (TEL, PHONE)},
 
     # ------------------------------------------------------------ medical cannabis
     {"slug": "medical-cannabis",
      "title": "What is medical cannabis? | Cannabis Clinic Cardiff",
-     "desc": "Medical cannabis in the UK explained simply: what it is, who can prescribe it, the forms it comes in, how it differs from CBD shop products, and what it costs.",
+     "desc": "Medical cannabis in the UK explained simply: what it is, who can prescribe it, the forms it comes in, how it differs from CBD in shops, and what it costs.",
      "eyebrow": "The basics", "h1": "What is medical cannabis?",
-     "lead": "Plain answers to the questions people ask most, before they speak to a doctor.",
+     "lead": "Simple answers to the questions people ask most, before they talk to a doctor.",
      "body": """
-<p class="answer"><b>In short:</b> medical cannabis means medicines made from the cannabis plant, prescribed by a specialist doctor. It has been legal on prescription in the UK since November 2018. It is made to medical standards and supplied by a pharmacy.</p>
+<p class="answer"><b>In short:</b> medical cannabis means medicines made from the cannabis plant, prescribed by a specialist doctor. It has been legal on prescription in the UK since November 2018. It is made to medical standards and comes from a pharmacy.</p>
 <h2>Is it legal?</h2>
-<p>Yes, on prescription. Since 1 November 2018, specialist doctors in the UK can prescribe cannabis-based medicines. Only doctors on the GMC specialist register can make the decision to prescribe.</p>
+<p>Yes, with a prescription. Since 1 November 2018, specialist doctors in the UK can prescribe it. Only doctors on the GMC specialist register (the official list of specialist doctors) can decide to prescribe.</p>
 <h2>What are cannabis-based medicines?</h2>
-<p>They are medicines made from the cannabis plant. Doctors often call them CBMPs (cannabis-based medicinal products). Most contain THC, CBD or both. These are two of the natural substances in the plant.</p>
-<p>Most are not licensed medicines in the UK. That's why they can only be prescribed by a specialist, when licensed treatments haven't helped enough.</p>
+<p>They are medicines made from the cannabis plant. Doctors sometimes call them CBMPs. Most contain THC, CBD or both. These are two of the natural substances in the plant.</p>
+<p>Most are not approved (licensed) medicines in the UK. So only a specialist can prescribe them, and only when other treatments haven't helped enough.</p>
 <h2>What forms do they come in?</h2>
 <ul>
-  <li><b>Oils</b>, taken by mouth.</li>
-  <li><b>Dried flower</b>, used with a medical vaporiser. Smoking is not allowed.</li>
+  <li><b>Oils</b>, that you swallow.</li>
+  <li><b>Dried flower</b>, used with a medical vaporiser (a device that heats it). You are not allowed to smoke it.</li>
 </ul>
-<p>Your doctor decides with you what, if anything, is right for you, and explains how to use it safely.</p>
+<p>Your doctor decides with you what, if anything, is right for you. He explains how to use it safely.</p>
 <h2>Is it the same as CBD from a shop?</h2>
-<p>No. Shop CBD products are not prescribed and are not made to the same medical standards. Prescribed medicines are made to strict quality standards and supplied by a registered pharmacy.</p>
+<p>No. CBD from a shop is not prescribed. It is not made to the same medical standards. Prescribed medicines are made to strict standards and come from a registered pharmacy.</p>
 <h2>How do I get a prescription?</h2>
-<p>You see a specialist doctor, usually at a private clinic. At Cannabis Clinic Cardiff, that's Dr Howells, a consultant psychiatrist, by video. <a href="how-it-works.html">See how it works</a>.</p>
+<p>You see a specialist doctor, usually at a private clinic. Here, that's Dr Howells, by video. <a href="how-it-works.html">See how it works</a>.</p>
 <h2>How much does it cost?</h2>
-<p>There are two parts: the clinic's fees for appointments, and the medicine itself, paid at the pharmacy. With us, you choose the pharmacy, so you can compare prices. <a href="prices.html">See our fees</a>.</p>
+<p>There are two parts: our fees for appointments, and the medicine, which you pay for at the pharmacy. You pick the pharmacy, so you can compare prices. <a href="prices.html">See our fees</a>.</p>
 <p>Read more about <a href="legal-safety.html">the law, safety and side effects</a>.</p>
 <p>%s</p>
 """ % ph("Dr Howells to review")},
@@ -457,43 +421,44 @@ PAGES = [
      "title": "Is medical cannabis legal and safe? | Cannabis Clinic Cardiff",
      "desc": "The law on prescribed medical cannabis in the UK, driving, work, travel, storage, side effects and who should not use it. Plain answers from Cannabis Clinic Cardiff.",
      "eyebrow": "Legal and safety", "h1": "Is it legal and safe?",
-     "lead": "What the law says, and how to use a prescribed medicine safely in everyday life.",
+     "lead": "What the law says, and how to use a prescribed medicine safely every day.",
      "body": """
-<p class="answer"><b>In short:</b> yes, it is legal when it is prescribed to you and you use it as your doctor tells you. Like any medicine it can have side effects, and THC can affect your driving. Dr Howells goes through all of this with you.</p>
+<p class="answer"><b>In short:</b> yes, it is legal when it is prescribed to you and you use it the way your doctor says. Like any medicine, it can have side effects. THC can affect your driving. Dr Howells goes through all of this with you.</p>
 <h2>The law</h2>
 <ul>
-  <li>Your medicine is legal when it is prescribed to you and used as your doctor directs.</li>
+  <li>Your medicine is legal when it is prescribed to you and you use it the way your doctor says.</li>
   <li>Keep it in the pharmacy packaging, so it is clear it is prescribed.</li>
-  <li>Only you can use it. Giving it to anyone else is a criminal offence.</li>
-  <li>If it is lost or stolen, tell the police and let us know. Lost medicine is not usually replaced.</li>
-  <li>If the police stop you, stay calm and explain you have a prescription. Not every officer has met a patient before. We can help if you have any problems.</li>
+  <li>Only you can use it. Giving it to anyone else is a crime.</li>
+  <li>If it is lost or stolen, tell the police and tell us. Lost medicine usually isn't replaced.</li>
+  <li>If the police stop you, stay calm. Explain that you have a prescription. Not every officer has met a patient before. We can help if there is a problem.</li>
 </ul>
 <h2>Driving</h2>
-<p>CBD on its own does not affect driving. THC can. There is a legal limit for THC in your blood, and it is easy to go over it. If you drive, talk to Dr Howells before you start.</p>
+<p>CBD on its own doesn't affect driving. THC can. There is a legal limit for THC in your blood, and it is easy to go over it. If you drive, talk to Dr Howells first.</p>
 <h2>Work</h2>
 <ul>
-  <li>Never put yourself or others at risk at work, especially in safety-critical jobs.</li>
-  <li>Workplace drug tests may pick up cannabis. Tell your employer about your prescription before a test.</li>
-  <li>If you're worried, talk to us and your occupational health team.</li>
+  <li>Never put yourself or others at risk at work, especially if your job involves safety.</li>
+  <li>Drug tests at work may pick up cannabis. Tell your employer about your prescription before a test.</li>
+  <li>If you are worried, talk to us and to your work's health team (occupational health).</li>
 </ul>
 <h2>Travel abroad</h2>
-<p>Laws are very different around the world. We advise not taking your medicine abroad unless you really need to, and only after checking the law in every country you'll pass through.</p>
-<h2>Using it in public and storing it</h2>
+<p>Laws are very different around the world. We'd say don't take your medicine abroad unless you really have to. And first check the law in every country you will go through.</p>
+<h2>Using it in public, and keeping it safe</h2>
 <ul>
-  <li>You can use a vaporiser where vaping is allowed. Please be considerate of others.</li>
-  <li>Before a big event or venue, let them know about your prescribed medicine.</li>
-  <li>Store it securely, away from children and pets, somewhere cool and out of sunlight.</li>
+  <li>You can use a vaporiser where vaping is allowed. Please think about the people around you.</li>
+  <li>Going to a big event? Tell them about your medicine first.</li>
+  <li>Keep it locked away from children and pets, somewhere cool and out of the sun.</li>
 </ul>
 <h2>Side effects</h2>
-<p>Side effects are usually milder with CBD and stronger with THC. The most common are a dry mouth, dizziness and feeling sleepy. Less often, people feel anxious, sick or paranoid. Rarely, THC can cause psychosis, and long-term heavy use can cause severe sickness.</p>
-<p>Dr Howells starts with a low amount and increases slowly, to keep side effects to a minimum.</p>
+<p>Side effects are usually milder with CBD and stronger with THC. The most common are a dry mouth, feeling dizzy and feeling sleepy. Less often, people feel anxious, sick or paranoid.</p>
+<p>In rare cases, THC can cause psychosis (losing touch with what is real). Using a lot for a long time can cause very bad sickness.</p>
+<p>Dr Howells starts with a small amount and goes up slowly. This keeps side effects as low as possible.</p>
 <h2>Who should not use it</h2>
 <ul>
   <li>People who are pregnant or breastfeeding.</li>
-  <li>People who have had psychosis, or have a close family member who has, should not use THC.</li>
-  <li>Some heart, stroke and liver conditions need extra care.</li>
+  <li>People who have had psychosis, or whose close family has had it, should not use THC.</li>
+  <li>Some heart, stroke and liver problems need extra care.</li>
 </ul>
-<p>Cannabis-based medicines can interact with other medicines. Dr Howells checks everything you take before he prescribes.</p>
+<p>Medical cannabis can mix badly with other medicines. Dr Howells checks everything you take before he prescribes.</p>
 <p>%s</p>
 """ % ph("Dr Howells to review")},
 
