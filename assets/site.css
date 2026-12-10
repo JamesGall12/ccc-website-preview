@@ -542,3 +542,35 @@ fieldset.pick input{width:18px;height:18px;padding:0}
   .proof .press{padding:0;border:0}
   .reviews{min-height:calc(100svh - var(--hdr) - var(--bar));display:flex;flex-direction:column;justify-content:center}
 }
+
+/* ---- Smooth green <-> cream fades between sections (10 Dec) ----
+   A dark section fades in from the colour above it (--ft) and out to the colour below it (--fb). */
+html,body{overflow-x:clip}
+.hero>.wrap,.proof>.wrap,.reviews>.wrap{min-width:0;width:100%}
+.fade-dark{--dk:var(--forest);--ft:var(--sand);--fb:var(--sand);--Lt:100px;--Lb:100px;background:linear-gradient(180deg,color-mix(in srgb, var(--dk) 0.0%, var(--ft)) calc(var(--Lt) * 0.00),color-mix(in srgb, var(--dk) 2.8%, var(--ft)) calc(var(--Lt) * 0.10),color-mix(in srgb, var(--dk) 10.4%, var(--ft)) calc(var(--Lt) * 0.20),color-mix(in srgb, var(--dk) 21.6%, var(--ft)) calc(var(--Lt) * 0.30),color-mix(in srgb, var(--dk) 35.2%, var(--ft)) calc(var(--Lt) * 0.40),color-mix(in srgb, var(--dk) 50.0%, var(--ft)) calc(var(--Lt) * 0.50),color-mix(in srgb, var(--dk) 64.8%, var(--ft)) calc(var(--Lt) * 0.60),color-mix(in srgb, var(--dk) 78.4%, var(--ft)) calc(var(--Lt) * 0.70),color-mix(in srgb, var(--dk) 89.6%, var(--ft)) calc(var(--Lt) * 0.80),color-mix(in srgb, var(--dk) 97.2%, var(--ft)) calc(var(--Lt) * 0.90),color-mix(in srgb, var(--dk) 100.0%, var(--ft)) calc(var(--Lt) * 1.00),color-mix(in srgb, var(--dk) 100.0%, var(--fb)) calc(100% - var(--Lb) * 1.00),color-mix(in srgb, var(--dk) 97.2%, var(--fb)) calc(100% - var(--Lb) * 0.90),color-mix(in srgb, var(--dk) 89.6%, var(--fb)) calc(100% - var(--Lb) * 0.80),color-mix(in srgb, var(--dk) 78.4%, var(--fb)) calc(100% - var(--Lb) * 0.70),color-mix(in srgb, var(--dk) 64.8%, var(--fb)) calc(100% - var(--Lb) * 0.60),color-mix(in srgb, var(--dk) 50.0%, var(--fb)) calc(100% - var(--Lb) * 0.50),color-mix(in srgb, var(--dk) 35.2%, var(--fb)) calc(100% - var(--Lb) * 0.40),color-mix(in srgb, var(--dk) 21.6%, var(--fb)) calc(100% - var(--Lb) * 0.30),color-mix(in srgb, var(--dk) 10.4%, var(--fb)) calc(100% - var(--Lb) * 0.20),color-mix(in srgb, var(--dk) 2.8%, var(--fb)) calc(100% - var(--Lb) * 0.10),color-mix(in srgb, var(--dk) 0.0%, var(--fb)) calc(100% - var(--Lb) * 0.00))!important}
+.fade-dark.no-top{background:linear-gradient(180deg,var(--dk) 0,color-mix(in srgb, var(--dk) 100.0%, var(--fb)) calc(100% - var(--Lb) * 1.00),color-mix(in srgb, var(--dk) 97.2%, var(--fb)) calc(100% - var(--Lb) * 0.90),color-mix(in srgb, var(--dk) 89.6%, var(--fb)) calc(100% - var(--Lb) * 0.80),color-mix(in srgb, var(--dk) 78.4%, var(--fb)) calc(100% - var(--Lb) * 0.70),color-mix(in srgb, var(--dk) 64.8%, var(--fb)) calc(100% - var(--Lb) * 0.60),color-mix(in srgb, var(--dk) 50.0%, var(--fb)) calc(100% - var(--Lb) * 0.50),color-mix(in srgb, var(--dk) 35.2%, var(--fb)) calc(100% - var(--Lb) * 0.40),color-mix(in srgb, var(--dk) 21.6%, var(--fb)) calc(100% - var(--Lb) * 0.30),color-mix(in srgb, var(--dk) 10.4%, var(--fb)) calc(100% - var(--Lb) * 0.20),color-mix(in srgb, var(--dk) 2.8%, var(--fb)) calc(100% - var(--Lb) * 0.10),color-mix(in srgb, var(--dk) 0.0%, var(--fb)) calc(100% - var(--Lb) * 0.00))!important}
+.fade-dark.no-bottom{background:linear-gradient(180deg,color-mix(in srgb, var(--dk) 0.0%, var(--ft)) calc(var(--Lt) * 0.00),color-mix(in srgb, var(--dk) 2.8%, var(--ft)) calc(var(--Lt) * 0.10),color-mix(in srgb, var(--dk) 10.4%, var(--ft)) calc(var(--Lt) * 0.20),color-mix(in srgb, var(--dk) 21.6%, var(--ft)) calc(var(--Lt) * 0.30),color-mix(in srgb, var(--dk) 35.2%, var(--ft)) calc(var(--Lt) * 0.40),color-mix(in srgb, var(--dk) 50.0%, var(--ft)) calc(var(--Lt) * 0.50),color-mix(in srgb, var(--dk) 64.8%, var(--ft)) calc(var(--Lt) * 0.60),color-mix(in srgb, var(--dk) 78.4%, var(--ft)) calc(var(--Lt) * 0.70),color-mix(in srgb, var(--dk) 89.6%, var(--ft)) calc(var(--Lt) * 0.80),color-mix(in srgb, var(--dk) 97.2%, var(--ft)) calc(var(--Lt) * 0.90),color-mix(in srgb, var(--dk) 100.0%, var(--ft)) calc(var(--Lt) * 1.00),var(--dk) 100%)!important}
+@media (max-width:700px){.fade-dark{--Lt:80px;--Lb:80px}}
+/* top of page: hero keeps the short fade from the header */
+.hero.fade-dark{--ft:#FAF7F0;--fb:var(--sand);--Lt:75px;--Lb:110px;padding-bottom:120px}
+@media (max-width:700px){.hero.fade-dark{--Lt:55px;--Lb:80px;padding-bottom:96px}}
+.page-hero.fade-dark{--ft:#FAF7F0;--fb:#fff;--Lt:75px;--Lb:70px;padding-bottom:96px}
+@media (max-width:700px){.page-hero.fade-dark{--Lt:55px;--Lb:56px;padding-bottom:76px}}
+.page-hero.fade-dark:has(+ .steps,+ .fees){--fb:var(--sand)}
+main > section.chat.fade-dark:first-child{--ft:#FAF7F0;--Lt:75px;--fb:#fff}
+@media (max-width:700px){main > section.chat.fade-dark:first-child{--Lt:55px}}
+/* reviews become a green block between the two cream blocks */
+.reviews.fade-dark{--ft:var(--sand);--fb:#fff;color:#fff;padding:130px 0!important}
+@media (max-width:700px){.reviews.fade-dark{padding:104px 0!important}}
+.reviews.fade-dark .eyebrow{color:var(--leaf-2)}
+.reviews.fade-dark h2{color:#fff}
+.reviews.fade-dark .rate{background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;display:inline-flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.reviews.fade-dark .rate a{color:var(--forest)}
+.reviews.fade-dark .rate + p{color:#CFE3DA!important}
+.records.fade-dark{--dk:var(--forest-2);--ft:var(--sand);--fb:var(--sand);padding:130px 0}
+@media (max-width:700px){.records.fade-dark{padding:104px 0}}
+.chat.fade-dark.no-bottom{--ft:var(--sand);padding-top:130px}
+@media (max-width:700px){.chat.fade-dark.no-bottom{padding-top:104px}}
+.cta-band.fade-dark{--dk:var(--forest-2);--ft:#fff;padding-top:120px}
+@media (max-width:700px){.cta-band.fade-dark{padding-top:96px}}
+.page-hero.fade-dark + .page-body{padding-top:16px}

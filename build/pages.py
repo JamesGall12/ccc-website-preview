@@ -344,7 +344,7 @@ PAGES = [
      "lead": "Leave your name and number. We call you for a free 5-minute chat. No pressure, and nothing to pay.",
      "full": True, "no_band": True, "no_hero": True,
      "body": """
-<section class="chat" id="callback" style="padding-top:40px">
+<section class="chat fade-dark" id="callback" style="padding-top:40px">
   <div class="wrap grid">
     <div>
       <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Check if we can help you</div>

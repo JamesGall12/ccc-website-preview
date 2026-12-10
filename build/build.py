@@ -109,7 +109,7 @@ def callback_form(source, hear=False):
 
 CONTACT_BUTTONS = """<p class="call-line">Or call or text <a href="{tel}" data-track="call">{phone}</a></p>""".format(tel=TEL, phone=PHONE)
 
-CTA_BAND = """<section class="cta-band" id="callback">
+CTA_BAND = """<section class="cta-band fade-dark no-bottom" id="callback">
   <div class="wrap band-grid">
     <div>
       <h2>Not sure if we can help? Ask us.</h2>
@@ -156,7 +156,7 @@ def hero(p):
     if p.get("ticks"):
         ticks = '<ul class="ticks">' + "".join("<li>%s</li>" % t for t in p["ticks"]) + "</ul>"
     crumbs = '<div class="crumbs"><a href="index.html">Home</a> &rsaquo; %s</div>' % p.get("crumb", p["h1"])
-    return """<section class="page-hero"><div class="wrap">
+    return """<section class="page-hero fade-dark"><div class="wrap">
   %s
   <div class="eyebrow">%s</div>
   <h1>%s</h1>
