@@ -71,7 +71,7 @@ NAV = """<header>
 ASIDE = """<aside class="aside">
   <div class="cta-card">
     <h3>Check if we can help you</h3>
-    <p>Leave your name and number. We call you for a free 10-minute chat. No pressure, nothing to pay.</p>
+    <p>Leave your name and number. We call you for a free 5-minute chat. No pressure, nothing to pay.</p>
     <a class="btn btn-leaf" href="contact.html">Check if we can help</a>
     <a class="ph" href="{tel}" data-track="call">Or call or text {phone}</a><span style="display:block;text-align:center;color:#CFE3DA;font-size:14px;margin-top:4px">Monday to Friday, 9am to 5pm</span>
     <ul><li>See the doctor by video</li><li>No GP referral needed</li><li>You choose your pharmacy</li></ul>
@@ -113,7 +113,7 @@ CTA_BAND = """<section class="cta-band" id="callback">
   <div class="wrap band-grid">
     <div>
       <h2>Not sure if we can help? Ask us.</h2>
-      <p>Leave your name and number for a free 10-minute chat.</p>
+      <p>Leave your name and number for a free 5-minute chat.</p>
       {buttons}
     </div>
     {form}

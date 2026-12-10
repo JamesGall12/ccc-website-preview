@@ -49,7 +49,7 @@ NAV_HOME_MAIN = _home
 # ---------------------------------------------------------------- shared bits
 STEPS = """<div class="step-grid" style="margin-top:22px">
   <div class="step"><h3>Tell us about you</h3><p>Fill in a short form. It takes 1 minute.</p></div>
-  <div class="step"><h3>We call you</h3><p>A free 10-minute chat. Ask us anything you like.</p></div>
+  <div class="step"><h3>We call you</h3><p>A free 5-minute chat. Ask us anything you like.</p></div>
   <div class="step"><h3>Send your health records</h3><p>A summary from your GP. We show you how to get it.</p></div>
   <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records. Then you talk to him by video, from your home.</p></div>
 </div>"""
@@ -87,7 +87,7 @@ def condition_page(slug, name, what, usual, extra=""):
 %s
 <h2>What happens if you come to us?</h2>
 <ol>
-  <li>You have a free 10-minute chat with our team.</li>
+  <li>You have a free 5-minute chat with our team.</li>
   <li>You send us a summary of your GP records. We help you get it.</li>
   <li>Dr Howells reads your records, then talks to you by video.</li>
   <li>If he prescribes, you choose the pharmacy. We stay with you for reviews about every 3 months.</li>
@@ -101,19 +101,19 @@ def condition_page(slug, name, what, usual, extra=""):
 
 PAGES = [
     {"slug": "index", "title": "Cannabis Clinic Cardiff | Medical cannabis clinic, online across the UK",
-     "desc": "Cannabis Clinic Cardiff is a small, friendly medical cannabis clinic. See a specialist doctor by video from anywhere in the UK. Free 10-minute chat first."},
+     "desc": "Cannabis Clinic Cardiff is a small, friendly medical cannabis clinic. See a specialist doctor by video from anywhere in the UK. Free 5-minute chat first."},
 
     # ------------------------------------------------------------ prices
     {"slug": "prices",
      "title": "Fees | Cannabis Clinic Cardiff",
-     "desc": "Our fees, in plain words. Free 10-minute chat, £250 first consultation with a full refund if you are not prescribed, then £33.33 a month for reviews and repeat prescriptions.",
+     "desc": "Our fees, in plain words. Free 5-minute chat, £250 first consultation with a full refund if you are not prescribed, then £33.33 a month for reviews and repeat prescriptions.",
      "eyebrow": "Fees", "h1": "Our fees, with no surprises",
      "lead": "The first chat is free. You only pay when you book to see the doctor. Your medicine is paid for separately, at the pharmacy you choose.",
-     "ticks": ["Free 10-minute chat", "Full refund if not prescribed", "Repeat prescriptions included", "You choose your pharmacy"],
+     "ticks": ["Free 5-minute chat", "Full refund if not prescribed", "Repeat prescriptions included", "You choose your pharmacy"],
      "body": """
 %s
 <div class="price-cards">
-  <div class="fee"><span class="tag">Start here</span><h3>Chat and eligibility check</h3><div class="amt">Free</div><p>A 10-minute call with our team. We check if we can help and explain every step.</p></div>
+  <div class="fee"><span class="tag">Start here</span><h3>Chat and eligibility check</h3><div class="amt">Free</div><p>A 5-minute call with our team. We check if we can help and explain every step.</p></div>
   <div class="fee main"><h3>First consultation</h3><div class="amt">£250 <small style="color:#CFE3DA">one-off</small></div><p>A full video appointment with Dr Howells, a consultant psychiatrist. If he does not prescribe, you get the £250 back in full.</p></div>
   <div class="fee"><h3>Monthly plan</h3><div class="amt">£33.33 <small>a month</small></div><p>Covers your ongoing care:</p><ul><li>A 30-minute review with Dr Howells, about every 3 months</li><li>Your repeat prescriptions each month</li><li>Letters to your GP</li><li>Help from our team whenever you need it</li></ul></div>
   <div class="fee"><h3>Grow Access Project</h3><div class="amt" style="font-size:28px">Lower-cost medicine</div><p>If you get certain benefits, are a UK veteran, a student or have a Blue Light Card, you may get discounted medicine. <a href="growaccessproject.html">See who can join</a>.</p></div>
@@ -141,7 +141,7 @@ PAGES = [
     # ------------------------------------------------------------ how it works
     {"slug": "how-it-works",
      "title": "How it works | Cannabis Clinic Cardiff",
-     "desc": "Four simple steps, all online: tell us about you, a free 10-minute chat, send your GP records, then see Dr Howells by video. Then reviews about every 3 months.",
+     "desc": "Four simple steps, all online: tell us about you, a free 5-minute chat, send your GP records, then see Dr Howells by video. Then reviews about every 3 months.",
      "eyebrow": "How it works", "h1": "Four simple steps, all online",
      "lead": "Our team helps you at every step. If you get stuck, we call you and talk you through it.",
      "full": True,
@@ -149,7 +149,7 @@ PAGES = [
 <section class="steps"><div class="wrap">
   <div class="step-grid">
     <div class="step"><h3>Tell us about you</h3><p>Leave your name and number. It takes 1 minute. No GP referral needed.</p></div>
-    <div class="step"><h3>We call you</h3><p>A free 10-minute chat. We answer your questions and tell you honestly if we can help.</p></div>
+    <div class="step"><h3>We call you</h3><p>A free 5-minute chat. We answer your questions and tell you honestly if we can help.</p></div>
     <div class="step"><h3>Send your GP records</h3><p>A summary from your GP. Most people get it from the NHS App in five minutes.</p></div>
     <div class="step"><h3>See the doctor</h3><p>Dr Howells reads your records, then talks to you by video, from your home.</p></div>
   </div>
@@ -186,7 +186,7 @@ PAGES = [
      "title": "Who we can see | Cannabis Clinic Cardiff",
      "desc": "Who can be seen at Cannabis Clinic Cardiff: adults in the UK with a diagnosed mental health or neurodivergent condition who have tried other treatments. Free eligibility chat.",
      "eyebrow": "Who we can see", "h1": "Can I be seen here?",
-     "lead": "Most people find out on the free 10-minute chat. Here's what we look for, so you know before you call.",
+     "lead": "Most people find out on the free 5-minute chat. Here's what we look for, so you know before you call.",
      "full": True,
      "body": """
 <section class="fees"><div class="wrap">
@@ -344,14 +344,14 @@ PAGES = [
      "title": "FAQs | Cannabis Clinic Cardiff",
      "desc": "Plain answers to common questions about medical cannabis and Cannabis Clinic Cardiff: is it legal, cost, GP referral, records, driving, work and pharmacies.",
      "eyebrow": "FAQs", "h1": "Questions people ask us",
-     "lead": "Can't see your question? Ask us on the free 10-minute chat.",
+     "lead": "Can't see your question? Ask us on the free 5-minute chat.",
      "body": """
 <h2>Getting started</h2>
 <details open><summary>Is medical cannabis legal in the UK?</summary><p>Yes. Since November 2018, specialist doctors in the UK can prescribe cannabis-based medicines when they think it is right for a patient. <a href="legal-safety.html">More on the law</a>.</p></details>
 <details><summary>Do I need a referral from my GP?</summary><p>No. You can come straight to us. We do need a summary of your GP records, and we help you get it.</p></details>
 <details><summary>Can I get it on the NHS?</summary><p>For mental health conditions, it is very rarely prescribed on the NHS. Most people who are prescribed it go to a private clinic like ours.</p></details>
 <details><summary>Do I have to travel to Barry?</summary><p>No. You see the doctor by video, wherever you are in the UK. There is no clinic to visit.</p></details>
-<details><summary>What happens on the free chat?</summary><p>A 10-minute phone call with our team. We answer your questions and explain the steps. No pressure, and nothing to pay.</p></details>
+<details><summary>What happens on the free chat?</summary><p>A 5-minute phone call with our team. We answer your questions and explain the steps. No pressure, and nothing to pay.</p></details>
 <details><summary>What records do I need?</summary><p>A summary of your GP records. In England you can get it from the NHS App, in Wales from the NHS Wales App. <a href="how-it-works.html">See how</a>.</p></details>
 <details><summary>How long does it take?</summary><p>Most of the time depends on how quickly your records arrive. Once we have them, we book your appointment with Dr Howells. %s</p></details>
 
@@ -374,9 +374,9 @@ PAGES = [
     # ------------------------------------------------------------ contact
     {"slug": "contact",
      "title": "Contact us | Cannabis Clinic Cardiff",
-     "desc": "Check if Cannabis Clinic Cardiff can help you. Leave your name and number for a free 10-minute chat, or call 07450 420 420. Video appointments across the UK.",
+     "desc": "Check if Cannabis Clinic Cardiff can help you. Leave your name and number for a free 5-minute chat, or call 07450 420 420. Video appointments across the UK.",
      "eyebrow": "Start here", "h1": "Check if we can help you",
-     "lead": "Leave your name and number. We call you for a free 10-minute chat. No pressure, and nothing to pay.",
+     "lead": "Leave your name and number. We call you for a free 5-minute chat. No pressure, and nothing to pay.",
      "full": True, "no_band": True, "no_hero": True,
      "body": """
 <section class="chat" id="callback" style="padding-top:40px">
@@ -385,7 +385,7 @@ PAGES = [
       <div class="crumbs"><a href="index.html">Home</a> &rsaquo; Check if we can help you</div>
       <div class="eyebrow" style="color:var(--leaf-2)">Start here</div>
       <h1 style="font-size:clamp(34px,5vw,52px)">Check if we can help you</h1>
-      <p class="lead">Leave your name and number. A real person from our team gets back to you for a free 10-minute chat. No pressure, and nothing to pay.</p>
+      <p class="lead">Leave your name and number. A real person from our team gets back to you for a free 5-minute chat. No pressure, and nothing to pay.</p>
       {{CONTACT_BUTTONS}}
       <ul class="ticks" style="margin-top:22px"><li>Free, no pressure</li><li>No GP referral needed</li><li>See the doctor by video</li><li>You choose your pharmacy</li></ul>
     </div>
