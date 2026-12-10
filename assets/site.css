@@ -515,3 +515,6 @@ fieldset.pick input{width:18px;height:18px;padding:0}
 .rev .who .src{height:18px;width:auto}
 .rev-grid{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1100px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
+.rev-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1100px){.rev-grid{grid-template-columns:repeat(2,1fr)}}
+.rev .stars{color:#F2B705}
