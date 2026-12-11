@@ -40,7 +40,7 @@ HEAD = """<!doctype html>
 
 NAV = """<header>
   <div class="wrap nav">
-    <a class="brand" href="index.html"><img src="img/logo.png" alt="Cannabis Clinic Cardiff"><span><span class="n">Cannabis Clinic</span><span class="c">CARDIFF</span></span></a>
+    <a class="brand logo-full" href="index.html"><img src="img/logo-full.png" alt="Cannabis Clinic Cardiff" width="888" height="281"></a>
     <button class="burger" aria-label="Open menu" onclick="document.querySelector('.menu').classList.toggle('open')">&#9776;</button>
     <ul class="menu">
       <li class="has-drop"><button onclick="this.parentElement.classList.toggle('open')">About us</button>
@@ -124,7 +124,7 @@ FOOTER = """<footer>
   <div class="wrap">
     <div class="grid">
       <div>
-        <a class="brand" href="index.html"><img src="img/logo.png" alt="Cannabis Clinic Cardiff"><span><span class="n" style="color:#fff">Cannabis Clinic</span><span class="c">CARDIFF</span></span></a>
+        <a class="brand logo-panel" href="index.html"><img src="img/logo-full.png" alt="Cannabis Clinic Cardiff" width="888" height="281"></a>
         <p style="margin-top:14px;max-width:320px">Medical cannabis care, made simple. We see patients by video across the UK, from our team in Barry, South Wales.</p>
       </div>
       <div><h4>About</h4><ul><li><a href="about-us.html">Our story and team</a></li><li><a href="drdavehowells.html">Dr Dave Howells</a></li><li><a href="samashton.html">Sam Ashton</a></li><li><a href="legal-safety.html">Is it legal and safe?</a></li><li><a href="growaccessproject.html">Grow Access Project</a></li></ul></div>
