@@ -1,0 +1,21 @@
+/* ---- Full-page tidy (all variations) ---- */
+@media (max-width:700px){
+  /* no empty screen-height gaps */
+  .proof,.reviews{min-height:0!important}
+  .proof{gap:28px!important;padding-bottom:56px!important}
+  /* one rhythm for every section */
+  main > section:not(.hero):not(.proof){padding-top:64px!important;padding-bottom:64px!important}
+  /* footer columns: no squeezed wrapping, no white strip under it */
+  footer .grid{grid-template-columns:1fr 1fr!important;column-gap:20px!important}
+  footer{padding-bottom:100px!important}
+  body{padding-bottom:0!important;background:#002A23}
+}
+@media (max-width:700px){.hero h1 br{display:none}}
+
+/* A: clean blocks. Straight edges, no fades, sand and white take turns */
+.fade-dark:not(.hero){background:var(--dk)!important}
+.help{background:#fff!important}.steps{background:var(--sand)!important}
+.story{background:#fff!important}.community{background:var(--sand)!important}
+.team{background:#fff!important}.fees{background:var(--sand)!important}
+.faq{background:#fff!important}
+.team .person,.faq details{border:1px solid var(--line)}
