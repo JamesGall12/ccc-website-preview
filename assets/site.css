@@ -582,10 +582,11 @@ main > section.chat.fade-dark:first-child{--ft:#FAF7F0;--Lt:75px;--fb:#fff}
 @media (max-width:640px){.brand.logo-full img{height:42px}}
 
 /* ---- 11 Dec: phone, green fades out halfway between the hero button and the trust cards ----
-   Button -> cards gap = 140 (hero) + 60 (proof top). Fade length 80px ending at the hero's
-   bottom edge puts its 50% point 100px below the button: the middle of the 200px gap. */
+   Gap from button to cards = 164px (hero bottom padding) + 24px (proof top) = 188px.
+   A 140px fade ending at the hero's bottom edge runs from 24px under the button to 24px above
+   the cards, with its 50% point 94px below the button: the middle of the gap. */
 @media (max-width:700px){
   .hero{min-height:0}
-  .hero.fade-dark{--Lb:80px;padding-bottom:140px}
-  .proof{min-height:0;justify-content:flex-start;padding-top:24px}
+  .hero.fade-dark{--Lb:140px;padding-bottom:164px}
+  .proof{min-height:0;justify-content:flex-start;padding-top:24px!important}
 }
