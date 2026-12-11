@@ -600,7 +600,6 @@ main > section.chat.fade-dark:first-child{--ft:#FAF7F0;--Lt:75px;--fb:#fff}
 .story .story-pics .small{aspect-ratio:4/5;margin-bottom:28px}
 .story a.more{color:var(--forest);font-weight:800}
 @media (max-width:700px){
-  .story .story-pics .big,.story .story-pics .small{aspect-ratio:4/5}
-  .story .story-pics{gap:10px}
-  .story .story-pics .small{margin-bottom:20px}
+  .story .story-pics{grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+  .story .story-pics .big,.story .story-pics .small{aspect-ratio:3/4;margin-bottom:0}
 }
