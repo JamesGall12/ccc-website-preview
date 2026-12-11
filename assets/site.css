@@ -592,3 +592,20 @@ main > section.chat.fade-dark:first-child{--ft:#FAF7F0;--Lt:75px;--fb:#fff}
   .hero.fade-dark{padding-bottom:44px}
   .proof{--ov:64px}
 }
+
+/* ---- 11 Dec: green sections down the page become inset rounded panels (option D) ----
+   Applies to every .fade-dark section except the page tops (home hero, inner-page hero, contact
+   page). The section's own background is the colour above it (--ft), so the margin around the
+   rounded panel continues the section above. The green panel itself is a ::before layer. */
+.fade-dark:not(.hero):not(.page-hero):not(main > :first-child){position:relative;isolation:isolate;background:var(--ft)!important}
+.fade-dark:not(.hero):not(.page-hero):not(main > :first-child)::before{content:"";position:absolute;inset:20px 24px;background:var(--dk);border-radius:36px;z-index:-1}
+.reviews.fade-dark,.records.fade-dark{padding:104px 0!important}
+.chat.fade-dark.no-bottom,.cta-band.fade-dark.no-bottom{padding-top:104px!important;padding-bottom:104px!important}
+@media (max-width:700px){
+  .fade-dark:not(.hero):not(.page-hero):not(main > :first-child)::before{inset:14px 10px;border-radius:28px}
+  .reviews.fade-dark,.records.fade-dark{padding:80px 0!important}
+  .chat.fade-dark.no-bottom,.cta-band.fade-dark.no-bottom{padding-top:80px!important;padding-bottom:80px!important}
+  .fade-dark:not(.hero):not(.page-hero):not(main > :first-child) > .wrap{padding-left:26px!important;padding-right:26px!important}
+  /* review carousel: scroll inside the panel, not past its edges */
+  .reviews.fade-dark .rev-grid{margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important;scroll-padding-left:16px}
+}
