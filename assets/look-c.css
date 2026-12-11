@@ -22,7 +22,7 @@
 .help{background:var(--sand)!important}.steps{background:#fff!important}
 .steps .step{border:1px solid var(--line)}
 .story{background:var(--sand)!important}.community{background:#fff!important}
-.team{background:var(--sand)!important}.fees{background:#fff!important}
+.team{background:#fff!important}.fees{background:var(--sand)!important}
 .fees .why > *:not(:first-child), .fees .card{border:1px solid var(--line)}
 .records.fade-dark{background:#E7EFE9!important;color:var(--ink)}
 .records.fade-dark .eyebrow{color:var(--forest-3)!important}

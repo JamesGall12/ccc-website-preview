@@ -592,3 +592,15 @@ main > section.chat.fade-dark:first-child{--ft:#FAF7F0;--Lt:75px;--fb:#fff}
   .hero.fade-dark{padding-bottom:44px}
   .proof{--ov:64px}
 }
+
+/* ---- 11 Dec: story and community joined into one section ---- */
+.story-pics{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:end}
+.story .story-pics img{width:100%;object-fit:cover;border-radius:var(--r)}
+.story .story-pics .big{aspect-ratio:4/5}
+.story .story-pics .small{aspect-ratio:4/5;margin-bottom:28px}
+.story a.more{color:var(--forest);font-weight:800}
+@media (max-width:700px){
+  .story .story-pics .big,.story .story-pics .small{aspect-ratio:4/5}
+  .story .story-pics{gap:10px}
+  .story .story-pics .small{margin-bottom:20px}
+}

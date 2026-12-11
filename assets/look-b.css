@@ -15,7 +15,7 @@
 /* B: soft curves. Green sections bow gently at top and bottom */
 .help{background:#fff!important}.steps{background:var(--sand)!important}
 .story{background:#fff!important}.community{background:var(--sand)!important}
-.team{background:#fff!important}.fees{background:var(--sand)!important}
+.team{background:var(--sand)!important}.fees{background:#fff!important}
 .faq{background:#fff!important}
 .team .person,.faq details{border:1px solid var(--line)}
 .fade-dark:not(.hero){position:relative;isolation:isolate;overflow:hidden}
